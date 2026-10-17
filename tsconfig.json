@@ -22,5 +22,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "src/flashcard.ts"]
+  "include": ["src", "src/components/flashcard-note.ts"]
 }
