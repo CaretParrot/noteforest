@@ -12,7 +12,6 @@
     {
         "type": "formula",
         "title": "Energy-Mass Conservation",
-        "formula": "E = MC^2",
-        "criteria": ["test"]
+        "formula": "E = MC^2"
     }
 ]

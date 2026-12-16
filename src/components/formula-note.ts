@@ -18,6 +18,8 @@ export default class FormulaNoteElement extends LitElement {
     styles = css`
         div {
             cursor: pointer;
+            display: flex;
+            justify-content: center;
         }
     `;
 
@@ -35,7 +37,7 @@ export default class FormulaNoteElement extends LitElement {
 
     formulaTemplate() {
         return html`
-            <h1 style="display: ${this.flipped ? "none" : "block"}">
+            <h1 style="display: ${this.flipped ? "block" : "none"}">
                 ${this.formula}
             </h1>
         `;
@@ -56,6 +58,20 @@ export default class FormulaNoteElement extends LitElement {
                 ${this.criteriaTemplate()}
             </div>
         `;
+    }
+
+    static generateElement(
+        title: string,
+        formula: string,
+        criteria: string[] = []
+    ): FormulaNoteElement {
+        let newFormula = document.createElement("formula-note");
+
+        newFormula.formulaTitle = title;
+        newFormula.formula = formula;
+        newFormula.criteria = criteria;
+
+        return newFormula;
     }
 }
 

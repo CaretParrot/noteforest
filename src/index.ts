@@ -1,20 +1,37 @@
-import * as NoteModule from "./note-modules/note.ts";
+import * as NoteModule from "./note.ts";
+import NotesViewer from "./components/notes-viewer.ts";
 
-let fileInput: HTMLInputElement = document.createElement("input");
+let fileInput = document.createElement("input");
 fileInput.type = "file";
 fileInput.accept = ".json";
 document.body.appendChild(fileInput);
 
-let notesViewer = document.createElement("div");
-notesViewer.innerHTML = "<slot></slot>";
+let notesViewer = document.createElement("notes-viewer");
 document.body.appendChild(notesViewer);
 
-function addNotes(notes: NoteModule.Note[]) {
+function setupNotes(notesList: NoteModule.NoteElement[]): void {
+    for (let i = 0; i < notesList.length; i++) {
+        notesList[i].style.display = "none";
+    }
+
+    notesList[0].style.display = "flex";
+
+    notesViewer.noteCount = notesList.length;
+    notesViewer.currentNote = 0;
+}
+
+function addNotes(notes: object[]): NoteModule.NoteElement[] {
+    let notesList = [];
     notesViewer.innerHTML = "";
 
+
     for (let i = 0; i < notes.length; i++) {
-        notesViewer.appendChild(NoteModule.generateElement(notes[i]));
+        let newElement = NoteModule.generateElement(notes[i]);
+        notesViewer.appendChild(newElement);
+        notesList.push(newElement);
     }
+
+    return notesList;
 }
 
 fileInput.onclick = () => {
@@ -28,31 +45,15 @@ function readFile(file: File, callback: Function) {
     reader.readAsText(file);
 }
 
-function validateJSON(notes: string): NoteModule.Note[] {
-    try {
-        let json = JSON.parse(notes);
-
-        let parsedNotes: NoteModule.Note[] = [];
-
-        for (let i = 0; i < json.length; i++) {
-            parsedNotes.push(NoteModule.formatObject(json[i]));
-        }
-
-        return parsedNotes;
-    } catch (error) {
-        throw error;
-    }
-}
-
 fileInput.onchange = () => {
     if (fileInput.files !== null) {
         readFile(fileInput.files[0], (error: string, result: string) => {
             if (error !== null) {
                 throw error;
             }
-
-            let notes = validateJSON(result);
-            addNotes(notes);
+            
+            let noteElements = addNotes(JSON.parse(result));
+            setupNotes(noteElements);
         });
     }
 };

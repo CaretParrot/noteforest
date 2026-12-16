@@ -15,6 +15,8 @@ export default class ProcessNoteElement extends LitElement {
     styles = css`
         div {
             cursor: pointer;
+            display: flex;
+            justify-content: center;
         }
     `;
 
@@ -44,6 +46,18 @@ export default class ProcessNoteElement extends LitElement {
                 ${this.titleTemplate()} ${this.processTemplate()}
             </div>
         `;
+    }
+
+    static generateElement(
+        title: string,
+        steps: string[] = []
+    ): ProcessNoteElement {
+        let newProcess = document.createElement("process-note");
+
+        newProcess.processTitle = title;
+        newProcess.steps = steps;
+
+        return newProcess;
     }
 }
 

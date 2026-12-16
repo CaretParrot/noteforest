@@ -16,8 +16,11 @@ export default class FlashcardNoteElement extends LitElement {
     flipped: boolean = false;
 
     styles = css`
-        div {
+        :host {
             cursor: pointer;
+            display: flex;
+            justify-content: center;
+            background-color: white;
         }
     `;
 
@@ -56,6 +59,20 @@ export default class FlashcardNoteElement extends LitElement {
                 ${this.detailsTemplate()}
             </div>
         `;
+    }
+
+    static generateElement(
+        term: string,
+        definition: string,
+        details: string[] = []
+    ): FlashcardNoteElement {
+        let newFlashcard = document.createElement("flashcard-note");
+
+        newFlashcard.term = term;
+        newFlashcard.definition = definition;
+        newFlashcard.details = details;
+
+        return newFlashcard;
     }
 }
 
