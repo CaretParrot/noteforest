@@ -1,6 +1,5 @@
 import NotesViewer from "./components/notes-viewer.ts";
 import FlashcardNote from "./components/flashcard-note.ts";
-
 import * as NoteModule from "./note-modules/note.ts";
 
 let fileInput: HTMLInputElement = document.createElement("input");
@@ -13,7 +12,7 @@ document.body.appendChild(notesViewer);
 
 fileInput.onclick = () => {
     fileInput.value = "";
-}
+};
 
 fileInput.onchange = () => {
     if (fileInput.files !== null) {
@@ -26,7 +25,7 @@ fileInput.onchange = () => {
             console.log(notes);
         });
     }
-}
+};
 
 function readFile(file: File, callback: Function) {
     const reader = new FileReader();

@@ -11,8 +11,8 @@ export function formatObject(object: any): Process {
         return {
             title: object.title,
             steps: object.steps,
-            children: object.children
-        }
+            children: object.children,
+        } as Process;
     } catch (error) {
         throw error;
     }

@@ -7,11 +7,7 @@
     {
         "type": "process",
         "title": "Thinking",
-        "steps": [
-            "Who",
-            "Really",
-            "Knows"
-        ]
+        "steps": ["Who", "Really", "Knows"]
     },
     {
         "type": "formula",

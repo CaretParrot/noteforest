@@ -1,12 +1,12 @@
-import {LitElement, css, html} from "lit";
-import {customElement, property} from "lit/decorators.js";
+import { LitElement, css, html } from "lit";
+import { customElement, property } from "lit/decorators.js";
 
 @customElement("flashcard-note")
 export default class FlashcardNote extends LitElement {
-    @property({type: String})
+    @property({ type: String })
     term: string = "";
-    
-    @property({type: String})
+
+    @property({ type: String })
     definition: string = "";
 
     @property({ type: Boolean })
@@ -24,8 +24,7 @@ export default class FlashcardNote extends LitElement {
 
     termTemplate() {
         return html`
-            <h1
-                style="display: ${this.flipped ? "none" : "block"}">
+            <h1 style="display: ${this.flipped ? "none" : "block"}">
                 ${this.term}
             </h1>
         `;
@@ -33,8 +32,7 @@ export default class FlashcardNote extends LitElement {
 
     definitionTemplate() {
         return html`
-            <div
-                style="display: ${this.flipped ? "block" : "none"}">
+            <div style="display: ${this.flipped ? "block" : "none"}">
                 ${this.definition}
             </div>
         `;
@@ -43,8 +41,7 @@ export default class FlashcardNote extends LitElement {
     render() {
         return html`
             <div @click="${this.flipCard}">
-                ${this.termTemplate()}
-                ${this.definitionTemplate()}
+                ${this.termTemplate()} ${this.definitionTemplate()}
             </div>
         `;
     }

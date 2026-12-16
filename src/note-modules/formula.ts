@@ -5,7 +5,7 @@ export type Formula = {
     criteria?: string[];
     formula: string;
     children?: Note[];
-}
+};
 
 export function formatObject(object: any): Formula {
     try {
@@ -13,8 +13,8 @@ export function formatObject(object: any): Formula {
             title: object.title,
             criteria: object.criteria,
             formula: object.formula,
-            children: object.children
-        }
+            children: object.children,
+        } as Formula;
     } catch (error) {
         throw error;
     }

@@ -13,8 +13,8 @@ export function formatObject(object: any): Flashcard {
             term: object.term,
             definition: object.definition,
             details: object.details,
-            children: object.children
-        }
+            children: object.children,
+        } as Flashcard;
     } catch (error) {
         throw error;
     }
