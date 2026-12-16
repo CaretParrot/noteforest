@@ -2,18 +2,21 @@ import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 
 @customElement("flashcard-note")
-export default class FlashcardNote extends LitElement {
+export default class FlashcardNoteElement extends LitElement {
     @property({ type: String })
     term: string = "";
 
     @property({ type: String })
     definition: string = "";
 
+    @property({ type: String })
+    details?: string[] = [];
+
     @property({ type: Boolean })
     flipped: boolean = false;
 
     styles = css`
-        :host {
+        div {
             cursor: pointer;
         }
     `;
@@ -38,10 +41,19 @@ export default class FlashcardNote extends LitElement {
         `;
     }
 
+    detailsTemplate() {
+        return html`
+            <ol style="display: ${this.flipped ? "block" : "none"}">
+                ${this.details?.map((detail) => html`<li>${detail}</li>`)}
+            </ol>
+        `;
+    }
+
     render() {
         return html`
             <div @click="${this.flipCard}">
                 ${this.termTemplate()} ${this.definitionTemplate()}
+                ${this.detailsTemplate()}
             </div>
         `;
     }
@@ -49,6 +61,6 @@ export default class FlashcardNote extends LitElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "flashcard-note": FlashcardNote;
+        "flashcard-note": FlashcardNoteElement;
     }
 }
