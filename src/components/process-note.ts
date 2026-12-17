@@ -12,11 +12,21 @@ export default class ProcessNoteElement extends LitElement {
     @property({ type: Boolean })
     flipped: boolean = false;
 
-    styles = css`
+    static styles = css`
+        :host {
+            width: 100%;
+            height: 100%;
+        }
+
         div {
             cursor: pointer;
             display: flex;
             justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            background-color: var(--container);
+            border-radius: var(--base-unit);
         }
     `;
 
@@ -42,7 +52,7 @@ export default class ProcessNoteElement extends LitElement {
 
     render() {
         return html`
-            <div @click="${this.flipCard}">
+            <div @click="${this.flipCard}" style="background-color: ${this.flipped ? "var(--container)" : "var(--background)"};">
                 ${this.titleTemplate()} ${this.processTemplate()}
             </div>
         `;

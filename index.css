@@ -6,3 +6,7 @@ flashcard-note {
 notes-viewer {
     padding: 0;
 }
+
+html, body {
+    height: 100%;
+}

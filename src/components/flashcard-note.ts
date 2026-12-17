@@ -15,12 +15,27 @@ export default class FlashcardNoteElement extends LitElement {
     @property({ type: Boolean })
     flipped: boolean = false;
 
-    styles = css`
-        :host {
+    static styles = css`
+        :host { 
+            width: 100%;
+            height: 100%;
+        }
+
+        div {
             cursor: pointer;
             display: flex;
             justify-content: center;
-            background-color: white;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            background-color: var(--container);
+            border-radius: var(--base-unit);
+        }
+
+        p {
+            text-align: center;
+            justify-content: center;
+            display: flex;
         }
     `;
 
@@ -38,9 +53,9 @@ export default class FlashcardNoteElement extends LitElement {
 
     definitionTemplate() {
         return html`
-            <div style="display: ${this.flipped ? "block" : "none"}">
+            <p style="display: ${this.flipped ? "block" : "none"}">
                 ${this.definition}
-            </div>
+            </p>
         `;
     }
 
@@ -54,7 +69,7 @@ export default class FlashcardNoteElement extends LitElement {
 
     render() {
         return html`
-            <div @click="${this.flipCard}">
+            <div @click="${this.flipCard}" style="background-color: ${this.flipped ? "var(--container)" : "var(--background)"};">
                 ${this.termTemplate()} ${this.definitionTemplate()}
                 ${this.detailsTemplate()}
             </div>
