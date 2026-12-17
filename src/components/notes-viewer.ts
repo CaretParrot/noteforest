@@ -13,6 +13,9 @@ export default class NotesViewerElement extends LitElement {
     @property({ type: FileList })
     jsonFiles: FileList | null = null;
 
+    @property({ type: String })
+    notesList: NoteModule.NoteElement[] = [];
+
     static styles = css`
         :host {
             display: grid;
@@ -49,7 +52,7 @@ export default class NotesViewerElement extends LitElement {
         }
     `;
 
-    topToolbarTemplate() {
+    private topToolbarTemplate() {
         return html`<div>
             <input
                 type="file"
@@ -60,16 +63,18 @@ export default class NotesViewerElement extends LitElement {
         </div>`;
     }
 
-    decrementNoteIndex() {
+    private decrementNoteIndex() {
         this.currentNote =
             (this.currentNote + this.noteCount - 1) % this.noteCount;
+        this.updateViewer();
     }
 
-    incrementNoteIndex() {
+    private incrementNoteIndex() {
         this.currentNote = (this.currentNote + 1) % this.noteCount;
+        this.updateViewer();
     }
 
-    bottomToolbarTemplate() {
+    private bottomToolbarTemplate() {
         return html`
             <div style="display: ${this.jsonFiles === null ? "none" : "flex"}">
                 <button @click=${this.decrementNoteIndex}>&lt;--</button>
@@ -79,22 +84,22 @@ export default class NotesViewerElement extends LitElement {
         `;
     }
 
-    render() {
+    protected render() {
         return html`
             ${this.topToolbarTemplate()}
-            <slot> </slot>
+            <slot></slot>
             ${this.bottomToolbarTemplate()}
         `;
     }
 
-    setupNotes(notesList: NoteModule.NoteElement[]): void {
-        this.jumpToNote(notesList, 0);
-
+    private setupNotes(notesList: NoteModule.NoteElement[]): void {
         this.noteCount = notesList.length;
         this.currentNote = 0;
+
+        this.updateViewer();
     }
 
-    addNotes(notes: object[]): NoteModule.NoteElement[] {
+    private addNotes(notes: object[]): NoteModule.NoteElement[] {
         let notesList = [];
         this.innerHTML = "";
 
@@ -107,22 +112,23 @@ export default class NotesViewerElement extends LitElement {
         return notesList;
     }
 
-    jumpToNote(notesList: NoteModule.NoteElement[], index: number) {
-        for (let i = 0; i < notesList.length; i++) {
-            notesList[i].style.display = "none";
+    private updateViewer(): void {
+        for (let i = 0; i < this.notesList.length; i++) {
+            this.notesList[i].style.display = "none";
         }
 
-        notesList[index].style.display = "flex";
+        this.notesList[this.currentNote].flipped = false;
+        this.notesList[this.currentNote].style.display = "flex";
     }
 
-    readFile(file: File, callback: Function) {
+    private readFile(file: File, callback: Function): void {
         const reader = new FileReader();
         reader.onload = () => callback(null, reader.result);
         reader.onerror = (error) => callback(error, null);
         reader.readAsText(file);
     }
 
-    loadNotes(event: { target: HTMLInputElement }) {
+    private loadNotes(event: { target: HTMLInputElement }): void {
         this.jsonFiles = event.target.files;
         if (this.jsonFiles !== null) {
             this.readFile(
@@ -132,15 +138,21 @@ export default class NotesViewerElement extends LitElement {
                         throw error;
                     }
 
-                    let noteElements = this.addNotes(JSON.parse(result));
-                    this.setupNotes(noteElements);
-
-                    this.onclick = () => {
-                        this.jumpToNote(noteElements, this.currentNote);
-                    };
+                    this.notesList = this.addNotes(JSON.parse(result));
+                    this.setupNotes(this.notesList);
                 }
             );
         }
+    }
+
+    toJSON(): object[] {
+        let noteOutput = [];
+
+        for (let i = 0; i < this.noteCount; i++) {
+            noteOutput.push(this.notesList[i].toJSON());
+        }
+
+        return noteOutput;
     }
 }
 

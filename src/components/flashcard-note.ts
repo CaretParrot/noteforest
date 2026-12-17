@@ -1,5 +1,6 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { FLASHCARD_TYPE_NAME } from "../note";
 
 @customElement("flashcard-note")
 export default class FlashcardNoteElement extends LitElement {
@@ -31,19 +32,13 @@ export default class FlashcardNoteElement extends LitElement {
             background-color: var(--container);
             border-radius: var(--base-unit);
         }
-
-        p {
-            text-align: center;
-            justify-content: center;
-            display: flex;
-        }
     `;
 
     flipCard() {
         this.flipped = !this.flipped;
     }
 
-    termTemplate() {
+    private termTemplate() {
         return html`
             <h1 style="display: ${this.flipped ? "none" : "block"}">
                 ${this.term}
@@ -51,7 +46,7 @@ export default class FlashcardNoteElement extends LitElement {
         `;
     }
 
-    definitionTemplate() {
+    private definitionTemplate() {
         return html`
             <p style="display: ${this.flipped ? "block" : "none"}">
                 ${this.definition}
@@ -59,7 +54,7 @@ export default class FlashcardNoteElement extends LitElement {
         `;
     }
 
-    detailsTemplate() {
+    private detailsTemplate() {
         return html`
             <ol style="display: ${this.flipped ? "block" : "none"}">
                 ${this.details?.map((detail) => html`<li>${detail}</li>`)}
@@ -67,7 +62,7 @@ export default class FlashcardNoteElement extends LitElement {
         `;
     }
 
-    render() {
+    protected render() {
         return html`
             <div
                 @click="${this.flipCard}"
@@ -91,6 +86,15 @@ export default class FlashcardNoteElement extends LitElement {
         newFlashcard.details = details;
 
         return newFlashcard;
+    }
+
+    toJSON() {
+        return {
+            type: FLASHCARD_TYPE_NAME,
+            term: this.term,
+            definition: this.definition,
+            details: this.details
+        };
     }
 }
 

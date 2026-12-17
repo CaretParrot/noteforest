@@ -1,5 +1,6 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { FORMULA_TYPE_NAME } from "../note";
 
 @customElement("formula-note")
 export default class FormulaNoteElement extends LitElement {
@@ -37,7 +38,7 @@ export default class FormulaNoteElement extends LitElement {
         this.flipped = !this.flipped;
     }
 
-    titleTemplate() {
+    private titleTemplate() {
         return html`
             <h1 style="display: ${this.flipped ? "none" : "block"}">
                 ${this.formulaTitle}
@@ -45,7 +46,7 @@ export default class FormulaNoteElement extends LitElement {
         `;
     }
 
-    formulaTemplate() {
+    private formulaTemplate() {
         return html`
             <h1 style="display: ${this.flipped ? "block" : "none"}">
                 ${this.formula}
@@ -53,7 +54,7 @@ export default class FormulaNoteElement extends LitElement {
         `;
     }
 
-    criteriaTemplate() {
+    private criteriaTemplate() {
         return html`
             <ul style="display: ${this.flipped ? "block" : "none"}">
                 ${this.criteria?.map((criteria) => html`<li>${criteria}</li>`)}
@@ -61,7 +62,7 @@ export default class FormulaNoteElement extends LitElement {
         `;
     }
 
-    render() {
+    protected render() {
         return html`
             <div
                 @click="${this.flipCard}"
@@ -85,6 +86,15 @@ export default class FormulaNoteElement extends LitElement {
         newFormula.criteria = criteria;
 
         return newFormula;
+    }
+
+    toJSON() {
+        return {
+            type: FORMULA_TYPE_NAME,
+            title: this.formulaTitle,
+            formula: this.formula,
+            criteria: this.criteria
+        };
     }
 }
 

@@ -1,5 +1,6 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { PROCESS_TYPE_NAME } from "../note";
 
 @customElement("process-note")
 export default class ProcessNoteElement extends LitElement {
@@ -34,7 +35,7 @@ export default class ProcessNoteElement extends LitElement {
         this.flipped = !this.flipped;
     }
 
-    titleTemplate() {
+    private titleTemplate() {
         return html`
             <h1 style="display: ${this.flipped ? "none" : "block"}">
                 ${this.processTitle}
@@ -42,7 +43,7 @@ export default class ProcessNoteElement extends LitElement {
         `;
     }
 
-    processTemplate() {
+    private processTemplate() {
         return html`
             <ol style="display: ${this.flipped ? "block" : "none"}">
                 ${this.steps.map((step) => html`<li>${step}</li>`)}
@@ -50,7 +51,7 @@ export default class ProcessNoteElement extends LitElement {
         `;
     }
 
-    render() {
+    protected render() {
         return html`
             <div
                 @click="${this.flipCard}"
@@ -71,6 +72,14 @@ export default class ProcessNoteElement extends LitElement {
         newProcess.steps = steps;
 
         return newProcess;
+    }
+
+    toJSON() {
+        return {
+            type: PROCESS_TYPE_NAME,
+            title: this.processTitle,
+            steps: this.steps
+        };
     }
 }
 

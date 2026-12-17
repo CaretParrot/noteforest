@@ -11,7 +11,7 @@ export const FLASHCARD_TYPE_NAME = "flashcard";
 export const PROCESS_TYPE_NAME = "process";
 export const FORMULA_TYPE_NAME = "formula";
 
-export function generateElement(object: any): NoteElement {
+export function generateElement(object: { [key: string]: any }): NoteElement {
     switch (object.type) {
         case FLASHCARD_TYPE_NAME:
             return FlashcardNoteElement.generateElement(
