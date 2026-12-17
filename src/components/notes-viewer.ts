@@ -1,5 +1,6 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { type NoteElement } from "../note.ts";
 
 @customElement("notes-viewer")
 export default class NotesViewer extends LitElement {
@@ -21,16 +22,20 @@ export default class NotesViewer extends LitElement {
         }
     `;
 
-    changeNoteIndex(amount: number) {
-        this.currentNote = ((this.currentNote + amount) % this.noteCount);
+    decrementNoteIndex() {
+        this.currentNote = ((this.currentNote - 1) % this.noteCount);
+    }
+
+    incrementNoteIndex() {
+        this.currentNote = ((this.currentNote + 1) % this.noteCount);
     }
 
     bottomToolbarTemplate() {
         return html`
             <div>
-                <button @click=${this.changeNoteIndex(-1)}>&lt;--</button>
-                <label>${this.currentNote}/${this.noteCount}</label>
-                <button @click=${this.changeNoteIndex(1)}>--&gt;</button>
+                <button @click=${this.decrementNoteIndex}>&lt;--</button>
+                <label>${this.currentNote + 1}/${this.noteCount}</label>
+                <button @click=${this.incrementNoteIndex}>--&gt;</button>
             </div>
         `;
     }

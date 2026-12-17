@@ -10,11 +10,7 @@ let notesViewer = document.createElement("notes-viewer");
 document.body.appendChild(notesViewer);
 
 function setupNotes(notesList: NoteModule.NoteElement[]): void {
-    for (let i = 0; i < notesList.length; i++) {
-        notesList[i].style.display = "none";
-    }
-
-    notesList[0].style.display = "flex";
+    jumpToNote(notesList, 0);
 
     notesViewer.noteCount = notesList.length;
     notesViewer.currentNote = 0;
@@ -24,7 +20,6 @@ function addNotes(notes: object[]): NoteModule.NoteElement[] {
     let notesList = [];
     notesViewer.innerHTML = "";
 
-
     for (let i = 0; i < notes.length; i++) {
         let newElement = NoteModule.generateElement(notes[i]);
         notesViewer.appendChild(newElement);
@@ -32,6 +27,14 @@ function addNotes(notes: object[]): NoteModule.NoteElement[] {
     }
 
     return notesList;
+}
+
+function jumpToNote(notesList: NoteModule.NoteElement[], index: number) {
+    for (let i = 0; i < notesList.length; i++) {
+        notesList[i].style.display = "none";
+    }
+
+    notesList[index].style.display = "flex";
 }
 
 fileInput.onclick = () => {
@@ -54,6 +57,10 @@ fileInput.onchange = () => {
             
             let noteElements = addNotes(JSON.parse(result));
             setupNotes(noteElements);
+            
+            notesViewer.onclick = () => {
+                jumpToNote(noteElements, notesViewer.currentNote);
+            }
         });
     }
 };
