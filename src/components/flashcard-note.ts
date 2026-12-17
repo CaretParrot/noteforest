@@ -16,7 +16,7 @@ export default class FlashcardNoteElement extends LitElement {
     flipped: boolean = false;
 
     static styles = css`
-        :host { 
+        :host {
             width: 100%;
             height: 100%;
         }
@@ -69,7 +69,10 @@ export default class FlashcardNoteElement extends LitElement {
 
     render() {
         return html`
-            <div @click="${this.flipCard}" style="background-color: ${this.flipped ? "var(--container)" : "var(--background)"};">
+            <div
+                @click="${this.flipCard}"
+                style="background-color: ${this.flipped ? "var(--container)" : "var(--background)"};"
+            >
                 ${this.termTemplate()} ${this.definitionTemplate()}
                 ${this.detailsTemplate()}
             </div>

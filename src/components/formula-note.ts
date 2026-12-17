@@ -63,7 +63,10 @@ export default class FormulaNoteElement extends LitElement {
 
     render() {
         return html`
-            <div @click="${this.flipCard}" style="background-color: ${this.flipped ? "var(--container)" : "var(--background)"};">
+            <div
+                @click="${this.flipCard}"
+                style="background-color: ${this.flipped ? "var(--container)" : "var(--background)"};"
+            >
                 ${this.titleTemplate()} ${this.formulaTemplate()}
                 ${this.criteriaTemplate()}
             </div>

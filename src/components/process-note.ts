@@ -52,7 +52,10 @@ export default class ProcessNoteElement extends LitElement {
 
     render() {
         return html`
-            <div @click="${this.flipCard}" style="background-color: ${this.flipped ? "var(--container)" : "var(--background)"};">
+            <div
+                @click="${this.flipCard}"
+                style="background-color: ${this.flipped ? "var(--container)" : "var(--background)"};"
+            >
                 ${this.titleTemplate()} ${this.processTemplate()}
             </div>
         `;

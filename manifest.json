@@ -1,0 +1,24 @@
+{
+    "name": "NoteForest",
+    "short_name": "NoteForest",
+    "start_url": "/noteforest",
+    "icons": [
+        {
+            "src": "https://caretparrot.github.io/papaya-salad/Profile%20Picture.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable any"
+        },
+        {
+            "src": "https://caretparrot.github.io/papaya-salad/Profile%20Picture.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable any"
+        }
+    ],
+    "theme_color": "#000000",
+    "background_color": "#000000",
+    "display": "fullscreen",
+    "orientation": "portrait",
+    "prefer_related_applications": true
+}

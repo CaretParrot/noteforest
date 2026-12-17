@@ -31,7 +31,7 @@ export default class NotesViewerElement extends LitElement {
             border-radius: var(--base-unit);
             gap: var(--base-unit);
         }
-            
+
         input {
             border-radius: var(--base-unit);
         }
@@ -50,16 +50,19 @@ export default class NotesViewerElement extends LitElement {
     `;
 
     topToolbarTemplate() {
-        return html`<div><input
-            type="file"
-            @change="${(event: { target: HTMLInputElement }) =>
-                this.loadNotes(event)}"
-            @click="${(event: { target: HTMLInputElement }) => (event.target.value = "")}"
-        /></div>`;
+        return html`<div>
+            <input
+                type="file"
+                @change="${(event: { target: HTMLInputElement }) =>
+                    this.loadNotes(event)}"
+                @click="${(event: { target: HTMLInputElement }) => (event.target.value = "")}"
+            />
+        </div>`;
     }
 
     decrementNoteIndex() {
-        this.currentNote = (this.currentNote + this.noteCount - 1) % this.noteCount;
+        this.currentNote =
+            (this.currentNote + this.noteCount - 1) % this.noteCount;
     }
 
     incrementNoteIndex() {
