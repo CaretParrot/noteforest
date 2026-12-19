@@ -11,7 +11,7 @@ export default class FlashcardNoteElement extends LitElement {
     definition: string = "";
 
     @property({ type: String })
-    details?: string[] = [];
+    details?: string[];
 
     @property({ type: Boolean })
     flipped: boolean = false;
@@ -25,10 +25,10 @@ export default class FlashcardNoteElement extends LitElement {
         div {
             cursor: pointer;
             display: flex;
+            flex-flow: column wrap;
             justify-content: center;
             align-items: center;
             width: 100%;
-            height: 100%;
             background-color: var(--container);
             border-radius: var(--base-unit);
         }
@@ -55,7 +55,7 @@ export default class FlashcardNoteElement extends LitElement {
     }
 
     private detailsTemplate() {
-        return html`
+        return this.details?.length === 0 ? "" : html`
             <ol style="display: ${this.flipped ? "block" : "none"}">
                 ${this.details?.map((detail) => html`<li>${detail}</li>`)}
             </ol>

@@ -22,10 +22,10 @@ export default class ProcessNoteElement extends LitElement {
         div {
             cursor: pointer;
             display: flex;
+            flex-flow: column wrap;
             justify-content: center;
             align-items: center;
             width: 100%;
-            height: 100%;
             background-color: var(--container);
             border-radius: var(--base-unit);
         }

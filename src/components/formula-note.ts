@@ -11,7 +11,7 @@ export default class FormulaNoteElement extends LitElement {
     formula: string = "";
 
     @property({ type: String })
-    criteria?: string[] = [];
+    criteria?: string[];
 
     @property({ type: Boolean })
     flipped: boolean = false;
@@ -25,10 +25,10 @@ export default class FormulaNoteElement extends LitElement {
         div {
             cursor: pointer;
             display: flex;
+            flex-flow: column wrap;
             justify-content: center;
             align-items: center;
             width: 100%;
-            height: 100%;
             background-color: var(--container);
             border-radius: var(--base-unit);
         }
@@ -55,7 +55,7 @@ export default class FormulaNoteElement extends LitElement {
     }
 
     private criteriaTemplate() {
-        return html`
+        return this.criteria?.length === 0 ? "" : html`
             <ul style="display: ${this.flipped ? "block" : "none"}">
                 ${this.criteria?.map((criteria) => html`<li>${criteria}</li>`)}
             </ul>
