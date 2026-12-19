@@ -1,9 +1,11 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { PROCESS_TYPE_NAME } from "../note";
+import { AbstractNoteElement } from "./abstract-note";
+
+export const PROCESS_TYPE_NAME = "process";
 
 @customElement("process-note")
-export default class ProcessNoteElement extends LitElement {
+export class ProcessNoteElement extends AbstractNoteElement {
     @property({ type: String })
     processTitle: string = "";
 
@@ -78,7 +80,7 @@ export default class ProcessNoteElement extends LitElement {
         return {
             type: PROCESS_TYPE_NAME,
             title: this.processTitle,
-            steps: this.steps
+            steps: this.steps,
         };
     }
 }

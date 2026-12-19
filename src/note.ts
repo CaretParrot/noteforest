@@ -1,15 +1,20 @@
-import FlashcardNoteElement from "./components/flashcard-note.ts";
-import FormulaNoteElement from "./components/formula-note.ts";
-import ProcessNoteElement from "./components/process-note.ts";
+import {
+    FlashcardNoteElement,
+    FLASHCARD_TYPE_NAME,
+} from "./components/flashcard-note.ts";
+import {
+    FormulaNoteElement,
+    FORMULA_TYPE_NAME,
+} from "./components/formula-note.ts";
+import {
+    ProcessNoteElement,
+    PROCESS_TYPE_NAME,
+} from "./components/process-note.ts";
 
 export type NoteElement =
     FlashcardNoteElement | ProcessNoteElement | FormulaNoteElement;
 
 const UNKNOWN_NOTE_TYPE = "ERROR: Unknown note type detected.";
-
-export const FLASHCARD_TYPE_NAME = "flashcard";
-export const PROCESS_TYPE_NAME = "process";
-export const FORMULA_TYPE_NAME = "formula";
 
 export function generateElement(object: { [key: string]: any }): NoteElement {
     switch (object.type) {

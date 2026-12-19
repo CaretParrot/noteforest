@@ -1,9 +1,11 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { FLASHCARD_TYPE_NAME } from "../note";
+import { AbstractNoteElement } from "./abstract-note";
+
+export const FLASHCARD_TYPE_NAME = "flashcard";
 
 @customElement("flashcard-note")
-export default class FlashcardNoteElement extends LitElement {
+export class FlashcardNoteElement extends AbstractNoteElement {
     @property({ type: String })
     term: string = "";
 
@@ -55,11 +57,13 @@ export default class FlashcardNoteElement extends LitElement {
     }
 
     private detailsTemplate() {
-        return this.details?.length === 0 ? "" : html`
-            <ol style="display: ${this.flipped ? "block" : "none"}">
-                ${this.details?.map((detail) => html`<li>${detail}</li>`)}
-            </ol>
-        `;
+        return this.details?.length === 0
+            ? ""
+            : html`
+                  <ol style="display: ${this.flipped ? "block" : "none"}">
+                      ${this.details?.map((detail) => html`<li>${detail}</li>`)}
+                  </ol>
+              `;
     }
 
     protected render() {
@@ -93,7 +97,7 @@ export default class FlashcardNoteElement extends LitElement {
             type: FLASHCARD_TYPE_NAME,
             term: this.term,
             definition: this.definition,
-            details: this.details
+            details: this.details,
         };
     }
 }

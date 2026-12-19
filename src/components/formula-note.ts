@@ -1,9 +1,11 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { FORMULA_TYPE_NAME } from "../note";
+import { AbstractNoteElement } from "./abstract-note";
+
+export const FORMULA_TYPE_NAME = "formula";
 
 @customElement("formula-note")
-export default class FormulaNoteElement extends LitElement {
+export class FormulaNoteElement extends AbstractNoteElement {
     @property({ type: String })
     formulaTitle: string = "";
 
@@ -55,11 +57,13 @@ export default class FormulaNoteElement extends LitElement {
     }
 
     private criteriaTemplate() {
-        return this.criteria?.length === 0 ? "" : html`
-            <ul style="display: ${this.flipped ? "block" : "none"}">
-                ${this.criteria?.map((criteria) => html`<li>${criteria}</li>`)}
-            </ul>
-        `;
+        return this.criteria?.length === 0
+            ? ""
+            : html`
+                  <ul style="display: ${this.flipped ? "block" : "none"}">
+                      ${this.criteria?.map((criteria) => html`<li>${criteria}</li>`)}
+                  </ul>
+              `;
     }
 
     protected render() {
@@ -93,7 +97,7 @@ export default class FormulaNoteElement extends LitElement {
             type: FORMULA_TYPE_NAME,
             title: this.formulaTitle,
             formula: this.formula,
-            criteria: this.criteria
+            criteria: this.criteria,
         };
     }
 }
