@@ -87,9 +87,21 @@ export default class NotesViewerElement extends LitElement {
         this.updateViewer();
     }
 
+    private saveProgress() {
+        const link = document.createElement("a");
+        const data = new Blob([JSON.stringify(this.toJSON())], {
+            type: "text/json"
+        });
+
+        link.href = URL.createObjectURL(data);
+        link.download = "notes.json";
+        link.click();
+    }
+
     private bottomToolbarTemplate() {
         return html`
             <div style="display: ${this.jsonFiles === null ? "none" : "flex"}">
+                <button @click="${this.saveProgress}">Save</button>
                 <button @click=${this.decreaseRetention}>&#x2717</button>
                 <button @click=${this.decrementNoteIndex}>&lt;--</button>
                 <label>${this.currentNote + 1}/${this.noteCount}</label>
