@@ -4,17 +4,17 @@ import {
     FLASHCARD_TYPE_NAME,
     FlashcardNoteElement,
     type FlashcardType,
-} from "./flashcard-note.ts";
+} from "../note-components/flashcard-note.ts";
 import {
     PROCESS_TYPE_NAME,
     ProcessNoteElement,
     type ProcessType,
-} from "./process-note.ts";
+} from "../note-components/process-note.ts";
 import {
     FORMULA_TYPE_NAME,
     FormulaNoteElement,
     type FormulaType,
-} from "./formula-note.ts";
+} from "../note-components/formula-note.ts";
 
 const RETENTION_INCREMENT = 1;
 const RETENTION_DECREMENT = -2;
