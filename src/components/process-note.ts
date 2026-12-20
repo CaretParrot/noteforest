@@ -12,27 +12,6 @@ export class ProcessNoteElement extends AbstractNoteElement {
     @property({ type: String })
     steps: string[] = [];
 
-    @property({ type: Boolean })
-    flipped: boolean = false;
-
-    static styles = css`
-        :host {
-            width: 100%;
-            height: 100%;
-        }
-
-        div {
-            cursor: pointer;
-            display: flex;
-            flex-flow: column wrap;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            background-color: var(--container);
-            border-radius: var(--base-unit);
-        }
-    `;
-
     flipCard() {
         this.flipped = !this.flipped;
     }
@@ -66,12 +45,14 @@ export class ProcessNoteElement extends AbstractNoteElement {
 
     static generateElement(
         title: string,
-        steps: string[] = []
+        steps: string[] = [],
+        retention: number = 0
     ): ProcessNoteElement {
         let newProcess = document.createElement("process-note");
 
         newProcess.processTitle = title;
         newProcess.steps = steps;
+        newProcess.retention = retention;
 
         return newProcess;
     }
@@ -81,6 +62,7 @@ export class ProcessNoteElement extends AbstractNoteElement {
             type: PROCESS_TYPE_NAME,
             title: this.processTitle,
             steps: this.steps,
+            retention: this.retention
         };
     }
 }

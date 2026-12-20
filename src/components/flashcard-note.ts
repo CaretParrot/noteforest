@@ -15,27 +15,6 @@ export class FlashcardNoteElement extends AbstractNoteElement {
     @property({ type: String })
     details?: string[];
 
-    @property({ type: Boolean })
-    flipped: boolean = false;
-
-    static styles = css`
-        :host {
-            width: 100%;
-            height: 100%;
-        }
-
-        div {
-            cursor: pointer;
-            display: flex;
-            flex-flow: column wrap;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            background-color: var(--container);
-            border-radius: var(--base-unit);
-        }
-    `;
-
     flipCard() {
         this.flipped = !this.flipped;
     }
@@ -81,13 +60,15 @@ export class FlashcardNoteElement extends AbstractNoteElement {
     static generateElement(
         term: string,
         definition: string,
-        details: string[] = []
+        details: string[] = [],
+        retention: number = 0
     ): FlashcardNoteElement {
         let newFlashcard = document.createElement("flashcard-note");
 
         newFlashcard.term = term;
         newFlashcard.definition = definition;
         newFlashcard.details = details;
+        newFlashcard.retention = retention;
 
         return newFlashcard;
     }
@@ -98,6 +79,7 @@ export class FlashcardNoteElement extends AbstractNoteElement {
             term: this.term,
             definition: this.definition,
             details: this.details,
+            retention: this.retention
         };
     }
 }

@@ -2,6 +2,9 @@ import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import * as NoteModule from "../note.ts";
 
+const RETENTION_INCREMENT = 1;
+const RETENTION_DECREMENT = -2;
+
 @customElement("notes-viewer")
 export default class NotesViewerElement extends LitElement {
     @property({ type: Number })
@@ -63,6 +66,16 @@ export default class NotesViewerElement extends LitElement {
         </div>`;
     }
 
+    private decreaseRetention() {
+        this.notesList[this.currentNote].retention -= RETENTION_DECREMENT;
+        this.incrementNoteIndex();
+    }
+
+    private increaseRetention() {
+        this.notesList[this.currentNote].retention += RETENTION_INCREMENT;
+        this.incrementNoteIndex();
+    }
+
     private decrementNoteIndex() {
         this.currentNote =
             (this.currentNote + this.noteCount - 1) % this.noteCount;
@@ -77,9 +90,12 @@ export default class NotesViewerElement extends LitElement {
     private bottomToolbarTemplate() {
         return html`
             <div style="display: ${this.jsonFiles === null ? "none" : "flex"}">
+                <button @click=${this.decreaseRetention}>&#x2717</button>
                 <button @click=${this.decrementNoteIndex}>&lt;--</button>
                 <label>${this.currentNote + 1}/${this.noteCount}</label>
                 <button @click=${this.incrementNoteIndex}>--&gt;</button>
+                <button @click=${this.increaseRetention}>&#x2713;</button>
+                <label>${this.notesList.length === 0 ? "" : this.notesList[this.currentNote].retention}</label>
             </div>
         `;
     }

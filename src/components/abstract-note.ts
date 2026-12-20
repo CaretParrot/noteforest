@@ -1,10 +1,13 @@
-import { LitElement, css, html } from "lit";
+import { LitElement, css } from "lit";
 import { customElement, property } from "lit/decorators.js";
 
 @customElement("abstract-note")
 export class AbstractNoteElement extends LitElement {
     @property({ type: Boolean })
     flipped: boolean = false;
+
+    @property({ type: Number })
+    retention: number = 0;
 
     static styles = css`
         :host {

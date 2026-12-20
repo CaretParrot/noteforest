@@ -15,27 +15,6 @@ export class FormulaNoteElement extends AbstractNoteElement {
     @property({ type: String })
     criteria?: string[];
 
-    @property({ type: Boolean })
-    flipped: boolean = false;
-
-    static styles = css`
-        :host {
-            width: 100%;
-            height: 100%;
-        }
-
-        div {
-            cursor: pointer;
-            display: flex;
-            flex-flow: column wrap;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            background-color: var(--container);
-            border-radius: var(--base-unit);
-        }
-    `;
-
     flipCard() {
         this.flipped = !this.flipped;
     }
@@ -81,13 +60,15 @@ export class FormulaNoteElement extends AbstractNoteElement {
     static generateElement(
         title: string,
         formula: string,
-        criteria: string[] = []
+        criteria: string[] = [],
+        retention: number = 0
     ): FormulaNoteElement {
         let newFormula = document.createElement("formula-note");
 
         newFormula.formulaTitle = title;
         newFormula.formula = formula;
         newFormula.criteria = criteria;
+        newFormula.retention = retention;
 
         return newFormula;
     }
@@ -98,6 +79,7 @@ export class FormulaNoteElement extends AbstractNoteElement {
             title: this.formulaTitle,
             formula: this.formula,
             criteria: this.criteria,
+            retention: this.retention
         };
     }
 }
