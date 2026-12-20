@@ -16,7 +16,7 @@ export class UnionFind<T> {
 
     getIndex(item: T): number {
         for (let i = 0; i < this.size; i++) {
-            if (this.#items === item) {
+            if (this.#items[i] === item) {
                 return i;
             }
         }

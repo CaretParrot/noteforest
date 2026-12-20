@@ -1,5 +1,6 @@
 import { LitElement, css } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import NotesViewerElement, { type NoteType } from "./notes-viewer";
 
 @customElement("abstract-note")
 export class AbstractNoteElement extends LitElement {
@@ -8,6 +9,9 @@ export class AbstractNoteElement extends LitElement {
 
     @property({ type: Number })
     retention: number = 0;
+
+    @property({ type: String })
+    childNotes?: NoteType[];
 
     static styles = css`
         :host {
@@ -41,6 +45,16 @@ export class AbstractNoteElement extends LitElement {
 
     toJSON() {
         throw "Method toJSON() must be implemented.";
+    }
+
+    static generateChildElements(childData?: NoteType[]) {
+        if (childData === undefined) {
+            return;
+        }
+
+        for (let i = 0; i < childData.length; i++) {
+            NotesViewerElement.generateElement(childData[i]);
+        }
     }
 }
 

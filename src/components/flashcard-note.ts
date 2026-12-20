@@ -1,8 +1,18 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { AbstractNoteElement } from "./abstract-note";
+import { type NoteType } from "./notes-viewer";
 
 export const FLASHCARD_TYPE_NAME = "flashcard";
+
+export type FlashcardType = {
+    type: string;
+    term: string;
+    definition: string;
+    details?: string[];
+    retention: number;
+    childNotes?: NoteType[];
+};
 
 @customElement("flashcard-note")
 export class FlashcardNoteElement extends AbstractNoteElement {
@@ -57,18 +67,16 @@ export class FlashcardNoteElement extends AbstractNoteElement {
         `;
     }
 
-    static generateElement(
-        term: string,
-        definition: string,
-        details: string[] = [],
-        retention: number = 0
-    ): FlashcardNoteElement {
+    static generateElement(flashcardData: FlashcardType): FlashcardNoteElement {
         let newFlashcard = document.createElement("flashcard-note");
 
-        newFlashcard.term = term;
-        newFlashcard.definition = definition;
-        newFlashcard.details = details;
-        newFlashcard.retention = retention;
+        newFlashcard.term = flashcardData.term;
+        newFlashcard.definition = flashcardData.definition;
+        newFlashcard.details = flashcardData.details;
+        newFlashcard.retention = flashcardData.retention;
+        newFlashcard.childNotes = flashcardData.childNotes;
+
+        AbstractNoteElement.generateChildElements(newFlashcard.childNotes);
 
         return newFlashcard;
     }
@@ -79,8 +87,9 @@ export class FlashcardNoteElement extends AbstractNoteElement {
             term: this.term,
             definition: this.definition,
             details: this.details,
-            retention: this.retention
-        };
+            retention: this.retention,
+            childNotes: this.childNotes,
+        } as FlashcardType;
     }
 }
 

@@ -1,8 +1,18 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { AbstractNoteElement } from "./abstract-note";
+import { type NoteType } from "./notes-viewer";
 
 export const FORMULA_TYPE_NAME = "formula";
+
+export type FormulaType = {
+    type: string;
+    formulaTitle: string;
+    formula: string;
+    criteria?: string[];
+    retention: number;
+    childNotes: NoteType[];
+};
 
 @customElement("formula-note")
 export class FormulaNoteElement extends AbstractNoteElement {
@@ -57,18 +67,16 @@ export class FormulaNoteElement extends AbstractNoteElement {
         `;
     }
 
-    static generateElement(
-        title: string,
-        formula: string,
-        criteria: string[] = [],
-        retention: number = 0
-    ): FormulaNoteElement {
+    static generateElement(formulaData: FormulaType): FormulaNoteElement {
         let newFormula = document.createElement("formula-note");
 
-        newFormula.formulaTitle = title;
-        newFormula.formula = formula;
-        newFormula.criteria = criteria;
-        newFormula.retention = retention;
+        newFormula.formulaTitle = formulaData.formulaTitle;
+        newFormula.formula = formulaData.formula;
+        newFormula.criteria = formulaData.criteria;
+        newFormula.retention = formulaData.retention;
+        newFormula.childNotes = newFormula.childNotes;
+
+        AbstractNoteElement.generateChildElements(newFormula.childNotes);
 
         return newFormula;
     }
@@ -76,11 +84,12 @@ export class FormulaNoteElement extends AbstractNoteElement {
     toJSON() {
         return {
             type: FORMULA_TYPE_NAME,
-            title: this.formulaTitle,
+            formulaTitle: this.formulaTitle,
             formula: this.formula,
             criteria: this.criteria,
-            retention: this.retention
-        };
+            retention: this.retention,
+            childNotes: this.childNotes,
+        } as FormulaType;
     }
 }
 

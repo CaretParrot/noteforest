@@ -1,9 +1,30 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import * as NoteModule from "../note.ts";
+import {
+    FLASHCARD_TYPE_NAME,
+    FlashcardNoteElement,
+    type FlashcardType,
+} from "./flashcard-note.ts";
+import {
+    PROCESS_TYPE_NAME,
+    ProcessNoteElement,
+    type ProcessType,
+} from "./process-note.ts";
+import {
+    FORMULA_TYPE_NAME,
+    FormulaNoteElement,
+    type FormulaType,
+} from "./formula-note.ts";
 
 const RETENTION_INCREMENT = 1;
 const RETENTION_DECREMENT = -2;
+
+export type NoteElement =
+    FlashcardNoteElement | ProcessNoteElement | FormulaNoteElement;
+
+export type NoteType = FlashcardType | ProcessType | FormulaType;
+
+const UNKNOWN_NOTE_TYPE = "ERROR: Unknown note type detected.";
 
 @customElement("notes-viewer")
 export default class NotesViewerElement extends LitElement {
@@ -17,7 +38,7 @@ export default class NotesViewerElement extends LitElement {
     jsonFiles: FileList | null = null;
 
     @property({ type: String })
-    notesList: NoteModule.NoteElement[] = [];
+    notesList: NoteElement[] = [];
 
     static styles = css`
         :host {
@@ -104,7 +125,7 @@ export default class NotesViewerElement extends LitElement {
     private saveProgress() {
         const link = document.createElement("a");
         const data = new Blob([JSON.stringify(this.toJSON())], {
-            type: "text/json"
+            type: "text/json",
         });
 
         link.href = URL.createObjectURL(data);
@@ -120,19 +141,19 @@ export default class NotesViewerElement extends LitElement {
         `;
     }
 
-    private setupNotes(notesList: NoteModule.NoteElement[]): void {
+    private setupNotes(notesList: NoteElement[]): void {
         this.noteCount = notesList.length;
         this.currentNote = 0;
 
         this.updateViewer();
     }
 
-    private addNotes(notes: object[]): NoteModule.NoteElement[] {
+    private addNotes(notes: NoteType[]): NoteElement[] {
         let notesList = [];
         this.innerHTML = "";
 
         for (let i = 0; i < notes.length; i++) {
-            let newElement = NoteModule.generateElement(notes[i]);
+            let newElement = NotesViewerElement.generateElement(notes[i]);
             this.appendChild(newElement);
             notesList.push(newElement);
         }
@@ -173,7 +194,7 @@ export default class NotesViewerElement extends LitElement {
         }
     }
 
-    toJSON(): object[] {
+    toJSON(): NoteType[] {
         let noteOutput = [];
 
         for (let i = 0; i < this.noteCount; i++) {
@@ -181,6 +202,25 @@ export default class NotesViewerElement extends LitElement {
         }
 
         return noteOutput;
+    }
+
+    static generateElement(object: NoteType): NoteElement {
+        switch (object.type) {
+            case FLASHCARD_TYPE_NAME:
+                return FlashcardNoteElement.generateElement(
+                    object as FlashcardType
+                );
+            case PROCESS_TYPE_NAME:
+                return ProcessNoteElement.generateElement(
+                    object as ProcessType
+                );
+            case FORMULA_TYPE_NAME:
+                return FormulaNoteElement.generateElement(
+                    object as FormulaType
+                );
+            default:
+                throw UNKNOWN_NOTE_TYPE;
+        }
     }
 }
 

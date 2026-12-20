@@ -1,8 +1,17 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { AbstractNoteElement } from "./abstract-note";
+import { AbstractNoteElement } from "./abstract-note.ts";
+import { type NoteType } from "./notes-viewer";
 
 export const PROCESS_TYPE_NAME = "process";
+
+export type ProcessType = {
+    type: string;
+    processTitle: string;
+    steps: string[];
+    retention: number;
+    childNotes: NoteType[];
+};
 
 @customElement("process-note")
 export class ProcessNoteElement extends AbstractNoteElement {
@@ -43,16 +52,15 @@ export class ProcessNoteElement extends AbstractNoteElement {
         `;
     }
 
-    static generateElement(
-        title: string,
-        steps: string[] = [],
-        retention: number = 0
-    ): ProcessNoteElement {
+    static generateElement(processData: ProcessType): ProcessNoteElement {
         let newProcess = document.createElement("process-note");
 
-        newProcess.processTitle = title;
-        newProcess.steps = steps;
-        newProcess.retention = retention;
+        newProcess.processTitle = processData.processTitle;
+        newProcess.steps = processData.steps;
+        newProcess.retention = processData.retention;
+        newProcess.childNotes = processData.childNotes;
+
+        AbstractNoteElement.generateChildElements(newProcess.childNotes);
 
         return newProcess;
     }
@@ -60,10 +68,11 @@ export class ProcessNoteElement extends AbstractNoteElement {
     toJSON() {
         return {
             type: PROCESS_TYPE_NAME,
-            title: this.processTitle,
+            processTitle: this.processTitle,
             steps: this.steps,
-            retention: this.retention
-        };
+            retention: this.retention,
+            childNotes: this.childNotes,
+        } as ProcessType;
     }
 }
 
