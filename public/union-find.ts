@@ -14,14 +14,14 @@ export class UnionFind<T> {
         }
     }
 
-    getIndex(item: T) {
+    getIndex(item: T): number {
         for (let i = 0; i < this.size; i++) {
             if (this.#items === item) {
                 return i;
             }
         }
 
-        return -1;
+        throw `Item ${item} not found.`;
     }
 
     find(index: number): number {

@@ -87,17 +87,6 @@ export default class NotesViewerElement extends LitElement {
         this.updateViewer();
     }
 
-    private saveProgress() {
-        const link = document.createElement("a");
-        const data = new Blob([JSON.stringify(this.toJSON())], {
-            type: "text/json"
-        });
-
-        link.href = URL.createObjectURL(data);
-        link.download = "notes.json";
-        link.click();
-    }
-
     private bottomToolbarTemplate() {
         return html`
             <div style="display: ${this.jsonFiles === null ? "none" : "flex"}">
@@ -110,6 +99,17 @@ export default class NotesViewerElement extends LitElement {
                 <label>${this.notesList.length === 0 ? "" : this.notesList[this.currentNote].retention}</label>
             </div>
         `;
+    }
+
+    private saveProgress() {
+        const link = document.createElement("a");
+        const data = new Blob([JSON.stringify(this.toJSON())], {
+            type: "text/json"
+        });
+
+        link.href = URL.createObjectURL(data);
+        link.download = this.jsonFiles === null ? "" : this.jsonFiles[0].name;
+        link.click();
     }
 
     protected render() {

@@ -22,18 +22,21 @@ export function generateElement(object: { [key: string]: any }): NoteElement {
             return FlashcardNoteElement.generateElement(
                 object.term,
                 object.definition,
-                object.details
+                object.details,
+                object.retention
             );
         case PROCESS_TYPE_NAME:
             return ProcessNoteElement.generateElement(
                 object.title,
-                object.steps
+                object.steps,
+                object.retention
             );
         case FORMULA_TYPE_NAME:
             return FormulaNoteElement.generateElement(
                 object.title,
                 object.formula,
-                object.criteria
+                object.criteria,
+                object.retention
             );
         default:
             throw UNKNOWN_NOTE_TYPE;
