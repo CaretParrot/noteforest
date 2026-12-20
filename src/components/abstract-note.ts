@@ -35,7 +35,7 @@ export class AbstractNoteElement extends LitElement {
         throw `Method render() must be implemented.`;
     }
 
-    static generateElement(...any: any[]): any {
+    static generateElement(..._properties: any[]): any {
         throw "Method generateElement() must be implemented.";
     }
 
