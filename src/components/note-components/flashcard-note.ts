@@ -1,7 +1,7 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { AbstractNoteElement } from "./abstract-note";
-import { type NoteType } from "../pages/notes-viewer";
+import NotesViewerElement, { type NoteType } from "../pages/notes-viewer";
 
 export const FLASHCARD_TYPE_NAME = "flashcard";
 
@@ -76,7 +76,9 @@ export class FlashcardNoteElement extends AbstractNoteElement {
         newFlashcard.retention = flashcardData.retention;
         newFlashcard.childNotes = flashcardData.childNotes;
 
-        AbstractNoteElement.generateChildElements(newFlashcard.childNotes);
+        if (newFlashcard.childNotes !== undefined) {
+            NotesViewerElement.generateElementList(newFlashcard.childNotes);
+        }
 
         return newFlashcard;
     }

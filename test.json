@@ -1,1 +1,29 @@
-[{"type":"flashcard","term":"Hello!","definition":"A friendly greeting.","details":[],"retention":6},{"type":"process","processTitle":"Thinking","steps":["Who","Really","Knows"],"retention":7},{"type":"formula","formulaTitle":"Energy-Mass Conservation","formula":"E = MC^2","criteria":[],"retention":6}]
+[
+    {
+        "type": "flashcard",
+        "term": "Hello!",
+        "definition": "A friendly greeting.",
+        "details": [],
+        "retention": 6,
+        "childNotes": [
+            {
+                "type": "list",
+                "listTitle": "Common greetings",
+                "list": ["Hi", "Howdy", "Hey", "Greetings"]
+            }
+        ]
+    },
+    {
+        "type": "process",
+        "processTitle": "Thinking",
+        "steps": ["Who", "Really", "Knows"],
+        "retention": 7
+    },
+    {
+        "type": "formula",
+        "formulaTitle": "Energy-Mass Conservation",
+        "formula": "E = MC^2",
+        "criteria": [],
+        "retention": 6
+    }
+]

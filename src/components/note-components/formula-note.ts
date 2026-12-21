@@ -1,7 +1,7 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { AbstractNoteElement } from "./abstract-note";
-import { type NoteType } from "../pages/notes-viewer";
+import NotesViewerElement, { type NoteType } from "../pages/notes-viewer";
 
 export const FORMULA_TYPE_NAME = "formula";
 
@@ -76,7 +76,9 @@ export class FormulaNoteElement extends AbstractNoteElement {
         newFormula.retention = formulaData.retention;
         newFormula.childNotes = newFormula.childNotes;
 
-        AbstractNoteElement.generateChildElements(newFormula.childNotes);
+        if (newFormula.childNotes !== undefined) {
+            NotesViewerElement.generateElementList(newFormula.childNotes);
+        }
 
         return newFormula;
     }

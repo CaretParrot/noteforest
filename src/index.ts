@@ -8,7 +8,8 @@ document.body.appendChild(navBar);
 let notesViewer: NotesViewerElement = document.createElement("notes-viewer");
 document.body.appendChild(notesViewer);
 
-let settingsPage: SettingsViewerElement = document.createElement("settings-viewer");
+let settingsPage: SettingsViewerElement =
+    document.createElement("settings-viewer");
 settingsPage.settings.set("Hue", 270);
 settingsPage.settings.set("Retention Increment", 1);
 settingsPage.settings.set("Retention Decrement", -2);

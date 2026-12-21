@@ -14,7 +14,8 @@ export default class SettingsViewerElement extends LitElement {
             background-color: var(--container);
         }
 
-        label, input {
+        label,
+        input {
             text-align: center;
             align-content: center;
             background-color: var(--background);
@@ -32,16 +33,20 @@ export default class SettingsViewerElement extends LitElement {
         let results: HTMLTemplateResult[] = [];
 
         this.settings.forEach((value, key) => {
-            results.push(html`<label>${key}</label><input type="${typeof value === "string" ? "text" : "number"}" value="${value}" />`);
+            results.push(
+                html`<label>${key}</label
+                    ><input
+                        type="${typeof value === "string" ? "text" : "number"}"
+                        value="${value}"
+                    />`
+            );
         });
 
         return results;
     }
 
     protected render() {
-        return html`
-            ${this.settingsTemplate()}
-        `;
+        return html` ${this.settingsTemplate()} `;
     }
 }
 

@@ -31,18 +31,28 @@ export default class NavBarElement extends LitElement {
     `;
 
     private flashcardsTemplate() {
-        return html`<button @click="${(_event: { target: HTMLButtonElement }) =>
-                    this.openPage("flashcards")}">Flashcards</button>`;
+        return html`<button
+            @click="${(_event: { target: HTMLButtonElement }) =>
+                this.openPage("flashcards")}"
+        >
+            Flashcards
+        </button>`;
     }
 
     private settingsTemplate() {
-        return html`<button @click="${(_event: { target: HTMLButtonElement }) =>
-                    this.openPage("settings")}">Settings</button>`;
+        return html`<button
+            @click="${(_event: { target: HTMLButtonElement }) =>
+                this.openPage("settings")}"
+        >
+            Settings
+        </button>`;
     }
 
     openPage(page: string) {
         this.pages.forEach((value, key) => {
-            key === page ? value.style.display = "grid" : value.style.display = "none";
+            key === page
+                ? (value.style.display = "grid")
+                : (value.style.display = "none");
         });
     }
 
@@ -50,10 +60,7 @@ export default class NavBarElement extends LitElement {
         this.openPage("flashcards");
 
         return html`
-            <div>
-                ${this.flashcardsTemplate()}
-                ${this.settingsTemplate()}
-            </div>
+            <div>${this.flashcardsTemplate()} ${this.settingsTemplate()}</div>
         `;
     }
 }

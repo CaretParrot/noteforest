@@ -15,14 +15,22 @@ import {
     FormulaNoteElement,
     type FormulaType,
 } from "../note-components/formula-note.ts";
+import {
+    LIST_TYPE_NAME,
+    ListNoteElement,
+    type ListType,
+} from "../note-components/list-note.ts";
 
 const RETENTION_INCREMENT = 1;
 const RETENTION_DECREMENT = -2;
 
 export type NoteElement =
-    FlashcardNoteElement | ProcessNoteElement | FormulaNoteElement;
+    | FlashcardNoteElement
+    | ProcessNoteElement
+    | FormulaNoteElement
+    | ListNoteElement;
 
-export type NoteType = FlashcardType | ProcessType | FormulaType;
+export type NoteType = FlashcardType | ProcessType | FormulaType | ListType;
 
 const UNKNOWN_NOTE_TYPE = "ERROR: Unknown note type detected.";
 
@@ -122,6 +130,14 @@ export default class NotesViewerElement extends LitElement {
         `;
     }
 
+    protected render() {
+        return html`
+            ${this.topToolbarTemplate()}
+            <slot></slot>
+            ${this.bottomToolbarTemplate()}
+        `;
+    }
+
     private saveProgress() {
         const link = document.createElement("a");
         const data = new Blob([JSON.stringify(this.toJSON())], {
@@ -133,32 +149,16 @@ export default class NotesViewerElement extends LitElement {
         link.click();
     }
 
-    protected render() {
-        return html`
-            ${this.topToolbarTemplate()}
-            <slot></slot>
-            ${this.bottomToolbarTemplate()}
-        `;
-    }
-
-    private setupNotes(notesList: NoteElement[]): void {
-        this.noteCount = notesList.length;
-        this.currentNote = 0;
-
-        this.updateViewer();
-    }
-
-    private addNotes(notes: NoteType[]): NoteElement[] {
-        let notesList = [];
-        this.innerHTML = "";
-
+    private addNotes(notes: NoteType[]): void {
         for (let i = 0; i < notes.length; i++) {
             let newElement = NotesViewerElement.generateElement(notes[i]);
             this.appendChild(newElement);
-            notesList.push(newElement);
-        }
+            this.notesList.push(newElement);
 
-        return notesList;
+            if (notes[i].childNotes !== undefined) {
+                this.addNotes(notes[i].childNotes || []);
+            }
+        }
     }
 
     private updateViewer(): void {
@@ -187,8 +187,13 @@ export default class NotesViewerElement extends LitElement {
                         throw error;
                     }
 
-                    this.notesList = this.addNotes(JSON.parse(result));
-                    this.setupNotes(this.notesList);
+                    this.innerHTML = "";
+                    this.notesList = [];
+                    this.addNotes(JSON.parse(result));
+                    this.noteCount = this.notesList.length;
+                    this.currentNote = 0;
+
+                    this.updateViewer();
                 }
             );
         }
@@ -218,9 +223,21 @@ export default class NotesViewerElement extends LitElement {
                 return FormulaNoteElement.generateElement(
                     object as FormulaType
                 );
+            case LIST_TYPE_NAME:
+                return ListNoteElement.generateElement(object as ListType);
             default:
                 throw UNKNOWN_NOTE_TYPE;
         }
+    }
+
+    static generateElementList(object: NoteType[]): NoteElement[] {
+        let elements = [];
+
+        for (let i = 0; i < object.length; i++) {
+            elements.push(NotesViewerElement.generateElement(object[i]));
+        }
+
+        return elements;
     }
 }
 

@@ -39,22 +39,12 @@ export class AbstractNoteElement extends LitElement {
         throw `Method render() must be implemented.`;
     }
 
-    static generateElement(..._properties: any[]): any {
+    static generateElement(_data: object): any {
         throw "Method generateElement() must be implemented.";
     }
 
     toJSON() {
         throw "Method toJSON() must be implemented.";
-    }
-
-    static generateChildElements(childData?: NoteType[]) {
-        if (childData === undefined) {
-            return;
-        }
-
-        for (let i = 0; i < childData.length; i++) {
-            NotesViewerElement.generateElement(childData[i]);
-        }
     }
 }
 

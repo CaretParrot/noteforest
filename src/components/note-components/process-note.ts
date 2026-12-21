@@ -1,7 +1,7 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { AbstractNoteElement } from "./abstract-note.ts";
-import { type NoteType } from "../pages/notes-viewer.ts";
+import NotesViewerElement, { type NoteType } from "../pages/notes-viewer.ts";
 
 export const PROCESS_TYPE_NAME = "process";
 
@@ -60,7 +60,9 @@ export class ProcessNoteElement extends AbstractNoteElement {
         newProcess.retention = processData.retention;
         newProcess.childNotes = processData.childNotes;
 
-        AbstractNoteElement.generateChildElements(newProcess.childNotes);
+        if (newProcess.childNotes !== undefined) {
+            NotesViewerElement.generateElementList(newProcess.childNotes);
+        }
 
         return newProcess;
     }
