@@ -73,7 +73,7 @@ export class FlashcardNoteElement extends AbstractNoteElement {
         newFlashcard.term = flashcardData.term;
         newFlashcard.definition = flashcardData.definition;
         newFlashcard.details = flashcardData.details;
-        newFlashcard.retention = flashcardData.retention;
+        newFlashcard.retention = flashcardData.retention || 0;
         newFlashcard.childNotes = flashcardData.childNotes;
 
         if (newFlashcard.childNotes !== undefined) {

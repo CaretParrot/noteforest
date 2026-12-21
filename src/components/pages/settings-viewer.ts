@@ -1,16 +1,23 @@
 import { LitElement, css, html, type HTMLTemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 
-export let noteForestSettings = new Map<string, string | number | boolean>([
-    ["Hue", localStorage.getItem("hue") || 270],
-    ["Retention Increment", localStorage.getItem("retentionIncrement") || 1],
-    ["Retention Decrement", localStorage.getItem("retentionDecrement") || -2]
-]);
-
 @customElement("settings-viewer")
 export default class SettingsViewerElement extends LitElement {
     @property({ type: String })
-    settings: Map<string, string | number | boolean> = noteForestSettings;
+    settings: Map<string, string | number | boolean> = new Map<
+        string,
+        string | number | boolean
+    >([
+        ["Hue", localStorage.getItem("hue") || 270],
+        [
+            "Retention Increment",
+            localStorage.getItem("retentionIncrement") || 1,
+        ],
+        [
+            "Retention Decrement",
+            localStorage.getItem("retentionDecrement") || -2,
+        ],
+    ]);
 
     static styles = css`
         :host {
@@ -19,6 +26,7 @@ export default class SettingsViewerElement extends LitElement {
             align-items: center;
             background-color: var(--container);
             gap: var(--base-unit);
+            padding: var(--base-unit);
         }
 
         label,

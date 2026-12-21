@@ -14,6 +14,12 @@
         ]
     },
     {
+        "type": "list",
+        "listTitle": "Common greetings",
+        "list": ["Hi", "Howdy", "Hey", "Greetings"],
+        "retention": 0
+    },
+    {
         "type": "process",
         "processTitle": "Thinking",
         "steps": ["Who", "Really", "Knows"],

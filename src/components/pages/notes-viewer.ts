@@ -68,6 +68,16 @@ export default class NotesViewerElement extends LitElement {
         }
 
         input {
+            text-align: center;
+            align-content: center;
+            padding: var(--base-unit);
+            border: none;
+            background-color: var(--background);
+            border-radius: var(--base-unit);
+            font-family: "Inter", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
             border-radius: var(--base-unit);
         }
 

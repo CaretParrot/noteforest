@@ -73,7 +73,7 @@ export class ListNoteElement extends AbstractNoteElement {
 
         newList.listTitle = listData.listTitle;
         newList.list = listData.list;
-        newList.retention = listData.retention;
+        newList.retention = listData.retention || 0;
         newList.childNotes = listData.childNotes;
 
         if (newList.childNotes !== undefined) {

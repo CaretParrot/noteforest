@@ -1,17 +1,22 @@
 import NotesViewerElement from "./components/pages/notes-viewer.ts";
 import NavBarElement from "./components/nav-bar.ts";
 import SettingsViewerElement from "./components/pages/settings-viewer.ts";
+import StatsViewerElement from "./components/pages/stats-viewer.ts";
 
-let navBar: NavBarElement = document.createElement("nav-bar");
+const navBar: NavBarElement = document.createElement("nav-bar");
 
 document.body.appendChild(navBar);
 
-let notesViewer: NotesViewerElement = document.createElement("notes-viewer");
+const notesViewer: NotesViewerElement = document.createElement("notes-viewer");
 document.body.appendChild(notesViewer);
 
-let settingsPage: SettingsViewerElement = document.createElement("settings-viewer");
-
+const settingsPage: SettingsViewerElement =
+    document.createElement("settings-viewer");
 document.body.appendChild(settingsPage);
 
-navBar.pages.set("flashcards", notesViewer);
-navBar.pages.set("settings", settingsPage);
+const statsPage: StatsViewerElement = document.createElement("stats-viewer");
+document.body.appendChild(statsPage);
+
+navBar.pages.set("Flashcards", notesViewer);
+navBar.pages.set("Settings", settingsPage);
+navBar.pages.set("Stats", statsPage);

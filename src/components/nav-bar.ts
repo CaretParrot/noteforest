@@ -1,4 +1,4 @@
-import { LitElement, css, html } from "lit";
+import { LitElement, css, html, type HTMLTemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 
 @customElement("nav-bar")
@@ -21,6 +21,7 @@ export default class NavBarElement extends LitElement {
             border-radius: var(--base-unit);
             gap: var(--base-unit);
             border: none;
+            padding: var(--base-unit);
             border-radius: var(--base-unit);
             font-family: "Inter", sans-serif;
             font-optical-sizing: auto;
@@ -30,22 +31,21 @@ export default class NavBarElement extends LitElement {
         }
     `;
 
-    private flashcardsTemplate() {
-        return html`<button
-            @click="${(_event: { target: HTMLButtonElement }) =>
-                this.openPage("flashcards")}"
-        >
-            Flashcards
-        </button>`;
-    }
+    private pageButtonsTemplate() {
+        let results: HTMLTemplateResult[] = [];
 
-    private settingsTemplate() {
-        return html`<button
-            @click="${(_event: { target: HTMLButtonElement }) =>
-                this.openPage("settings")}"
-        >
-            Settings
-        </button>`;
+        this.pages.forEach((value, key) =>
+            results.push(
+                html`<button
+                    @click="${(_event: { target: HTMLButtonElement }) =>
+                        this.openPage(key)}"
+                >
+                    ${key}
+                </button>`
+            )
+        );
+
+        return results;
     }
 
     openPage(page: string) {
@@ -57,11 +57,9 @@ export default class NavBarElement extends LitElement {
     }
 
     protected render() {
-        this.openPage("flashcards");
+        this.openPage(this.pages.entries().next().value?.[0] || "");
 
-        return html`
-            <div>${this.flashcardsTemplate()} ${this.settingsTemplate()}</div>
-        `;
+        return html`<div>${this.pageButtonsTemplate()}</div>`;
     }
 }
 

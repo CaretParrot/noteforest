@@ -57,7 +57,7 @@ export class ProcessNoteElement extends AbstractNoteElement {
 
         newProcess.processTitle = processData.processTitle;
         newProcess.steps = processData.steps;
-        newProcess.retention = processData.retention;
+        newProcess.retention = processData.retention || 0;
         newProcess.childNotes = processData.childNotes;
 
         if (newProcess.childNotes !== undefined) {

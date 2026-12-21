@@ -73,7 +73,7 @@ export class FormulaNoteElement extends AbstractNoteElement {
         newFormula.formulaTitle = formulaData.formulaTitle;
         newFormula.formula = formulaData.formula;
         newFormula.criteria = formulaData.criteria;
-        newFormula.retention = formulaData.retention;
+        newFormula.retention = formulaData.retention || 0;
         newFormula.childNotes = newFormula.childNotes;
 
         if (newFormula.childNotes !== undefined) {
