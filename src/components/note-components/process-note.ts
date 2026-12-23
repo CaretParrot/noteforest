@@ -60,10 +60,6 @@ export class ProcessNoteElement extends AbstractNoteElement {
         newProcess.retention = processData.retention || 0;
         newProcess.childNotes = processData.childNotes;
 
-        if (newProcess.childNotes !== undefined) {
-            NotesViewerElement.generateElementList(newProcess.childNotes);
-        }
-
         return newProcess;
     }
 

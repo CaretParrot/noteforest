@@ -23,7 +23,7 @@ export class FormulaNoteElement extends AbstractNoteElement {
     formula: string = "";
 
     @property({ type: String })
-    criteria?: string[];
+    criteria: string[] = [];
 
     flipCard() {
         this.flipped = !this.flipped;
@@ -72,13 +72,9 @@ export class FormulaNoteElement extends AbstractNoteElement {
 
         newFormula.formulaTitle = formulaData.formulaTitle;
         newFormula.formula = formulaData.formula;
-        newFormula.criteria = formulaData.criteria;
+        newFormula.criteria = formulaData.criteria || [];
         newFormula.retention = formulaData.retention || 0;
         newFormula.childNotes = newFormula.childNotes;
-
-        if (newFormula.childNotes !== undefined) {
-            NotesViewerElement.generateElementList(newFormula.childNotes);
-        }
 
         return newFormula;
     }

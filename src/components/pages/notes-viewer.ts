@@ -136,6 +136,7 @@ export default class NotesViewerElement extends LitElement {
                 <button @click=${this.incrementNoteIndex}>--&gt;</button>
                 <button @click=${this.increaseRetention}>&#x2713;</button>
                 <label>${this.notesList.length === 0 ? "" : this.notesList[this.currentNote].retention}</label>
+                <label></label>
             </div>
         `;
     }
@@ -159,25 +160,27 @@ export default class NotesViewerElement extends LitElement {
         link.click();
     }
 
-    private addNotes(notes: NoteType[]): void {
+    private addNotes(notes: NoteType[], rootNote: boolean): void {
         for (let i = 0; i < notes.length; i++) {
             let newElement = NotesViewerElement.generateElement(notes[i]);
+            newElement.rootNote = rootNote;
             this.appendChild(newElement);
             this.notesList.push(newElement);
 
             if (notes[i].childNotes !== undefined) {
-                this.addNotes(notes[i].childNotes || []);
+                this.addNotes(notes[i].childNotes || [], false);
             }
         }
     }
 
     private updateViewer(): void {
         for (let i = 0; i < this.notesList.length; i++) {
-            this.notesList[i].style.display = "none";
-        }
+            this.notesList[i].flipped = false;
 
-        this.notesList[this.currentNote].flipped = false;
-        this.notesList[this.currentNote].style.display = "flex";
+            i === this.currentNote
+                ? (this.notesList[i].style.display = "flex")
+                : (this.notesList[i].style.display = "none");
+        }
     }
 
     private readFile(file: File, callback: Function): void {
@@ -199,7 +202,7 @@ export default class NotesViewerElement extends LitElement {
 
                     this.innerHTML = "";
                     this.notesList = [];
-                    this.addNotes(JSON.parse(result));
+                    this.addNotes(JSON.parse(result), true);
                     this.noteCount = this.notesList.length;
                     this.currentNote = 0;
 
@@ -213,7 +216,9 @@ export default class NotesViewerElement extends LitElement {
         let noteOutput = [];
 
         for (let i = 0; i < this.noteCount; i++) {
-            noteOutput.push(this.notesList[i].toJSON());
+            if (this.notesList[i].rootNote) {
+                noteOutput.push(this.notesList[i].toJSON());
+            }
         }
 
         return noteOutput;

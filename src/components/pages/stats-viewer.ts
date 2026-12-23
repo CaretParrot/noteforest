@@ -19,8 +19,8 @@ export default class StatsViewerElement extends LitElement {
     static styles = css`
         :host {
             display: none;
-            grid: auto / 1fr;
-            align-items: center;
+            grid: auto 1fr / 1fr;
+            align-items: stretch;
             gap: var(--base-unit);
         }
 

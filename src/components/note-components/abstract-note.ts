@@ -11,7 +11,10 @@ export class AbstractNoteElement extends LitElement {
     retention: number = 0;
 
     @property({ type: String })
-    childNotes?: NoteType[];
+    childNotes: NoteType[] = [];
+
+    @property({ type: Boolean })
+    rootNote: boolean = false;
 
     static styles = css`
         :host {

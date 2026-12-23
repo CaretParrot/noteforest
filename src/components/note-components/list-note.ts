@@ -76,10 +76,6 @@ export class ListNoteElement extends AbstractNoteElement {
         newList.retention = listData.retention || 0;
         newList.childNotes = listData.childNotes;
 
-        if (newList.childNotes !== undefined) {
-            NotesViewerElement.generateElementList(newList.childNotes);
-        }
-
         return newList;
     }
 

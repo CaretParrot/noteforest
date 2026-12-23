@@ -23,7 +23,7 @@ export class FlashcardNoteElement extends AbstractNoteElement {
     definition: string = "";
 
     @property({ type: String })
-    details?: string[];
+    details: string[] = [];
 
     flipCard() {
         this.flipped = !this.flipped;
@@ -72,13 +72,9 @@ export class FlashcardNoteElement extends AbstractNoteElement {
 
         newFlashcard.term = flashcardData.term;
         newFlashcard.definition = flashcardData.definition;
-        newFlashcard.details = flashcardData.details;
+        newFlashcard.details = flashcardData.details || [];
         newFlashcard.retention = flashcardData.retention || 0;
-        newFlashcard.childNotes = flashcardData.childNotes;
-
-        if (newFlashcard.childNotes !== undefined) {
-            NotesViewerElement.generateElementList(newFlashcard.childNotes);
-        }
+        newFlashcard.childNotes = flashcardData.childNotes || [];
 
         return newFlashcard;
     }
