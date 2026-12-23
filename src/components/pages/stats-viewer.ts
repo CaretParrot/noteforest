@@ -2,6 +2,9 @@ import { LitElement, css, html, type HTMLTemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import type { NoteType } from "./notes-viewer";
 
+/**
+ * Page for viewing statistics for the notes imported.
+ */
 @customElement("stats-viewer")
 export default class StatsViewerElement extends LitElement {
     @property({ type: String })
@@ -82,6 +85,9 @@ export default class StatsViewerElement extends LitElement {
             <div id="stats-wrapper">${this.statsTemplate()}</div>`;
     }
 
+    /**
+     * Helper function to read a file.
+     */
     private readFile(file: File, callback: Function): void {
         const reader = new FileReader();
         reader.onload = () => callback(null, reader.result);
@@ -89,6 +95,19 @@ export default class StatsViewerElement extends LitElement {
         reader.readAsText(file);
     }
 
+    /**
+     * Calculates all stats available.
+     */
+    private mapSettings(): void {
+        this.stats = new Map([
+            ["Mean Retention", this.meanRetention()],
+            ["Median Retention", this.medianRetention()]
+        ]);
+    }
+
+    /**
+     * Loads the notes into the notes list, then calculates the available statistics.
+     */
     private loadNotes(event: { target: HTMLInputElement }): void {
         this.jsonFiles = event.target.files;
         if (this.jsonFiles !== null) {
@@ -99,16 +118,17 @@ export default class StatsViewerElement extends LitElement {
                         throw error;
                     }
 
-                    this.innerHTML = "";
                     this.notesList = JSON.parse(result);
                     this.noteCount = this.notesList.length;
-                    this.stats.set("Mean Retention", this.meanRetention());
-                    this.stats.set("Median Retention", this.medianRetention());
+                    this.mapSettings();
                 }
             );
         }
     }
 
+    /**
+     * Calculates the average retention of all notes.
+     */
     private meanRetention(): number {
         let sum = 0;
 
@@ -119,6 +139,9 @@ export default class StatsViewerElement extends LitElement {
         return sum / this.noteCount;
     }
 
+    /**
+     * Calculates the median retention of all notes.
+     */
     private medianRetention(): number {
         const sortedList = this.notesList.sort(
             (a, b) => (a.retention || 0) - (b.retention || 0)

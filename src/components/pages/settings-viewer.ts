@@ -1,6 +1,9 @@
 import { LitElement, css, html, type HTMLTemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 
+/**
+ * Panel for customizing the retention changes and the theme of the UI.
+ */
 @customElement("settings-viewer")
 export default class SettingsViewerElement extends LitElement {
     @property({ type: String })
@@ -47,6 +50,9 @@ export default class SettingsViewerElement extends LitElement {
         }
     `;
 
+    /**
+     * Lays out all setting options and inputs to change them.
+     */
     private settingsTemplate() {
         let results: HTMLTemplateResult[] = [];
 
@@ -54,7 +60,7 @@ export default class SettingsViewerElement extends LitElement {
             results.push(
                 html`<label>${key}</label
                     ><input
-                        type="${typeof value === "string" ? "text" : "number"}"
+                        type="${typeof value === "number" ? "text" : "number"}"
                         value="${value}"
                     />`
             );

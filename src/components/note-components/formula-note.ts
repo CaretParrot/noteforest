@@ -14,6 +14,10 @@ export type FormulaType = {
     childNotes: NoteType[];
 };
 
+/**
+ * Defines a formula with a title, formula, and optional criteria. 
+ * Works best when using LaTeX parsing or the HTML math tag.
+ */
 @customElement("formula-note")
 export class FormulaNoteElement extends AbstractNoteElement {
     @property({ type: String })
@@ -74,7 +78,7 @@ export class FormulaNoteElement extends AbstractNoteElement {
         newFormula.formula = formulaData.formula;
         newFormula.criteria = formulaData.criteria || [];
         newFormula.retention = formulaData.retention || 0;
-        newFormula.childNotes = newFormula.childNotes;
+        newFormula.childNotes = formulaData.childNotes;
 
         return newFormula;
     }

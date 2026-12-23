@@ -21,9 +21,6 @@ import {
     type ListType,
 } from "../note-components/list-note.ts";
 
-const RETENTION_INCREMENT = 1;
-const RETENTION_DECREMENT = -2;
-
 export type NoteElement =
     | FlashcardNoteElement
     | ProcessNoteElement
@@ -34,11 +31,18 @@ export type NoteType = FlashcardType | ProcessType | FormulaType | ListType;
 
 const UNKNOWN_NOTE_TYPE = "ERROR: Unknown note type detected.";
 
+/**
+ * A wrapper element that loads a JSON file and converts the data into flashcards.
+ * Offers standard traversal and a mode to check retention over time.
+ * Allows multiple viewers to have self-contained data.
+ * Main target for settings.
+ */
 @customElement("notes-viewer")
 export default class NotesViewerElement extends LitElement {
-    @property({ type: Number })
-    noteCount: number = 0;
-
+    /**
+     * Note: This uses a zero-based index. The client will see a one-based index for more intuitive 
+     * enumeration.
+     */
     @property({ type: Number })
     currentNote: number = 0;
 
@@ -47,6 +51,15 @@ export default class NotesViewerElement extends LitElement {
 
     @property({ type: String })
     notesList: NoteElement[] = [];
+
+    @property({ type: Number })
+    noteCount: number = this.notesList.length;
+
+    @property({ type: Number })
+    retentionIncrement: number = 1;
+
+    @property({ type: Number })
+    retentionDecrement: number = -2;
 
     static styles = css`
         :host {
@@ -94,36 +107,50 @@ export default class NotesViewerElement extends LitElement {
         }
     `;
 
-    private topToolbarTemplate() {
-        return html`<div>
-            <input
-                type="file"
-                @change="${(event: { target: HTMLInputElement }) =>
-                    this.loadNotes(event)}"
-                @click="${(event: { target: HTMLInputElement }) => (event.target.value = "")}"
-            />
-        </div>`;
-    }
-
+    /**
+     * Decreases the retention by the specified amount, then moves to the next note.
+     */
     private decreaseRetention() {
-        this.notesList[this.currentNote].retention -= RETENTION_DECREMENT;
+        this.notesList[this.currentNote].retention += this.retentionDecrement;
         this.incrementNoteIndex();
     }
 
+    /**
+     * Increases the retention by the specified amount, then moves to the next note.
+     */
     private increaseRetention() {
-        this.notesList[this.currentNote].retention += RETENTION_INCREMENT;
+        this.notesList[this.currentNote].retention += this.retentionIncrement;
         this.incrementNoteIndex();
     }
 
+    /**
+     * Moves to the previous note in the series.
+     */
     private decrementNoteIndex() {
         this.currentNote =
             (this.currentNote + this.noteCount - 1) % this.noteCount;
         this.updateViewer();
     }
 
+    /**
+     * Moves to the next note in the series.
+     */
     private incrementNoteIndex() {
         this.currentNote = (this.currentNote + 1) % this.noteCount;
         this.updateViewer();
+    }
+
+    private topToolbarTemplate() {
+        return html`
+            <div>
+                <input
+                    type="file"
+                    @change="${(event: { target: HTMLInputElement }) =>
+                        this.loadNotes(event)}"
+                    @click="${(event: { target: HTMLInputElement }) => (event.target.value = "")}"
+                />
+            </div>
+        `;
     }
 
     private bottomToolbarTemplate() {
@@ -149,7 +176,10 @@ export default class NotesViewerElement extends LitElement {
         `;
     }
 
-    private saveProgress() {
+    /**
+     * Creates a JSON file containing all the saved data in the notes viewer. 
+     */
+    private saveProgress(): void {
         const link = document.createElement("a");
         const data = new Blob([JSON.stringify(this.toJSON())], {
             type: "text/json",
@@ -160,6 +190,10 @@ export default class NotesViewerElement extends LitElement {
         link.click();
     }
 
+    /**
+     * Appends the notes to the slot in the element.
+     * Marks if the notes are root notes when saving progress later.
+     */
     private addNotes(notes: NoteType[], rootNote: boolean): void {
         for (let i = 0; i < notes.length; i++) {
             let newElement = NotesViewerElement.generateElement(notes[i]);
@@ -173,6 +207,9 @@ export default class NotesViewerElement extends LitElement {
         }
     }
 
+    /**
+     * Updates the viewer to show the specified card.
+     */
     private updateViewer(): void {
         for (let i = 0; i < this.notesList.length; i++) {
             this.notesList[i].flipped = false;
@@ -183,6 +220,9 @@ export default class NotesViewerElement extends LitElement {
         }
     }
 
+    /**
+     * Helper function for reading a file and returning the result.
+     */
     private readFile(file: File, callback: Function): void {
         const reader = new FileReader();
         reader.onload = () => callback(null, reader.result);
@@ -190,6 +230,10 @@ export default class NotesViewerElement extends LitElement {
         reader.readAsText(file);
     }
 
+    /**
+     * Loads the notes from the file viewer element.
+     * Clears the slot of any existing flashcards, then adds the new ones, setting the metadata.
+     */
     private loadNotes(event: { target: HTMLInputElement }): void {
         this.jsonFiles = event.target.files;
         if (this.jsonFiles !== null) {
@@ -200,7 +244,6 @@ export default class NotesViewerElement extends LitElement {
                         throw error;
                     }
 
-                    this.innerHTML = "";
                     this.notesList = [];
                     this.addNotes(JSON.parse(result), true);
                     this.noteCount = this.notesList.length;
@@ -212,6 +255,10 @@ export default class NotesViewerElement extends LitElement {
         }
     }
 
+    /**
+     * Exports all root note data to JSON, then returns it.
+     * Child notes are skipped, since the root notes already store their data.
+     */
     toJSON(): NoteType[] {
         let noteOutput = [];
 
@@ -224,6 +271,9 @@ export default class NotesViewerElement extends LitElement {
         return noteOutput;
     }
 
+    /**
+     * Chooses the correct note to generate based on the type field.
+     */
     static generateElement(object: NoteType): NoteElement {
         switch (object.type) {
             case FLASHCARD_TYPE_NAME:
@@ -245,6 +295,9 @@ export default class NotesViewerElement extends LitElement {
         }
     }
 
+    /**
+     * Generates a list of note elements.
+     */
     static generateElementList(object: NoteType[]): NoteElement[] {
         let elements = [];
 

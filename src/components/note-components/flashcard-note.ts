@@ -14,6 +14,10 @@ export type FlashcardType = {
     childNotes?: NoteType[];
 };
 
+/**
+ * Creates a term/definition flashcard, with optional details that can be presented on the
+ * definition side.
+ */
 @customElement("flashcard-note")
 export class FlashcardNoteElement extends AbstractNoteElement {
     @property({ type: String })

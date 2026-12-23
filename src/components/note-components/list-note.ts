@@ -13,6 +13,10 @@ export type ListType = {
     childNotes: NoteType[];
 };
 
+/**
+ * A flashcard with a title and a list of unordered items on the back. Good for criteria or bullet
+ * points.
+ */
 @customElement("list-note")
 export class ListNoteElement extends AbstractNoteElement {
     @property({ type: String })

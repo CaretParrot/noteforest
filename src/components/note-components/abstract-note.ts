@@ -1,7 +1,11 @@
-import { LitElement, css } from "lit";
+import { LitElement, css, type HTMLTemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { type NoteType } from "../pages/notes-viewer";
 
+/**
+ * Defines the required properties for a notecard. This includes the flipped state, retention
+ * score, any child notes, and whether the note is a root note (required for import and export).
+ */
 @customElement("abstract-note")
 export class AbstractNoteElement extends LitElement {
     @property({ type: Boolean })
@@ -34,11 +38,11 @@ export class AbstractNoteElement extends LitElement {
         }
     `;
 
-    flipCard() {
+    flipCard(): void {
         this.flipped = !this.flipped;
     }
 
-    protected render() {
+    protected render(): HTMLTemplateResult | HTMLTemplateResult[] {
         throw `Method render() must be implemented.`;
     }
 
@@ -46,7 +50,7 @@ export class AbstractNoteElement extends LitElement {
         throw "Method generateElement() must be implemented.";
     }
 
-    toJSON() {
+    toJSON(): object {
         throw "Method toJSON() must be implemented.";
     }
 }

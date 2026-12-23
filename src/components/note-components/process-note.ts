@@ -13,6 +13,9 @@ export type ProcessType = {
     childNotes: NoteType[];
 };
 
+/**
+ * Includes a title and an ordered list of steps. Good for flowcharts, processes, and instructions.
+ */
 @customElement("process-note")
 export class ProcessNoteElement extends AbstractNoteElement {
     @property({ type: String })
@@ -58,7 +61,7 @@ export class ProcessNoteElement extends AbstractNoteElement {
         newProcess.processTitle = processData.processTitle;
         newProcess.steps = processData.steps;
         newProcess.retention = processData.retention || 0;
-        newProcess.childNotes = processData.childNotes;
+        newProcess.childNotes = processData.childNotes || [];
 
         return newProcess;
     }
