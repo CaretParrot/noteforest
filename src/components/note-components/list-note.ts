@@ -92,16 +92,6 @@ export class ListNoteElement extends AbstractNoteElement {
             childNotes: this.childNotes,
         } as ListType;
     }
-
-    static generateChildElements(childData?: NoteType[]) {
-        if (childData === undefined) {
-            return;
-        }
-
-        for (let i = 0; i < childData.length; i++) {
-            NotesViewerElement.generateElement(childData[i]);
-        }
-    }
 }
 
 declare global {
