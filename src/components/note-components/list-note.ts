@@ -1,16 +1,12 @@
 import { customElement, property } from "lit/decorators.js";
-import { type NoteType } from "../pages/notes-viewer";
-import { AbstractNoteElement } from "./abstract-note";
+import { AbstractNoteElement, type AbstractNoteType } from "./abstract-note";
 import { html, css } from "lit";
 
 export const LIST_TYPE_NAME = "list";
 
-export type ListType = {
-    type: string;
+export type ListType = AbstractNoteType & {
     listTitle: string;
     list: string[];
-    retention: number;
-    childNotes: NoteType[];
 };
 
 /**
@@ -78,7 +74,7 @@ export class ListNoteElement extends AbstractNoteElement {
         newList.listTitle = listData.listTitle;
         newList.list = listData.list;
         newList.retention = listData.retention || 0;
-        newList.childNotes = listData.childNotes;
+        newList.childNotes = listData.childNotes || [];
 
         return newList;
     }

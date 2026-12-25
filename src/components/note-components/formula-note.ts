@@ -1,17 +1,13 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { AbstractNoteElement } from "./abstract-note";
-import { type NoteType } from "../pages/notes-viewer";
+import { AbstractNoteElement, type AbstractNoteType } from "./abstract-note";
 
 export const FORMULA_TYPE_NAME = "formula";
 
-export type FormulaType = {
-    type: string;
+export type FormulaType = AbstractNoteType & {
     formulaTitle: string;
     formula: string;
     criteria?: string[];
-    retention: number;
-    childNotes: NoteType[];
 };
 
 /**
@@ -78,7 +74,7 @@ export class FormulaNoteElement extends AbstractNoteElement {
         newFormula.formula = formulaData.formula;
         newFormula.criteria = formulaData.criteria || [];
         newFormula.retention = formulaData.retention || 0;
-        newFormula.childNotes = formulaData.childNotes;
+        newFormula.childNotes = formulaData.childNotes || [];
 
         return newFormula;
     }

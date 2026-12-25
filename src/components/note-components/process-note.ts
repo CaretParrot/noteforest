@@ -1,16 +1,12 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { AbstractNoteElement } from "./abstract-note.ts";
-import { type NoteType } from "../pages/notes-viewer.ts";
+import { AbstractNoteElement, type AbstractNoteType } from "./abstract-note.ts";
 
 export const PROCESS_TYPE_NAME = "process";
 
-export type ProcessType = {
-    type: string;
+export type ProcessType = AbstractNoteType & {
     processTitle: string;
     steps: string[];
-    retention: number;
-    childNotes: NoteType[];
 };
 
 /**

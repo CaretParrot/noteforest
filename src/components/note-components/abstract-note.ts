@@ -2,6 +2,12 @@ import { LitElement, css, type HTMLTemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { type NoteType } from "../pages/notes-viewer";
 
+export type AbstractNoteType = {
+    type: string;
+    retention?: number;
+    childNotes?: NoteType[];
+};
+
 /**
  * Defines the required properties for a notecard. This includes the flipped state, retention
  * score, any child notes, and whether the note is a root note (required for import and export).

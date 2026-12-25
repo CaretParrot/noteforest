@@ -1,17 +1,13 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { AbstractNoteElement } from "./abstract-note";
-import { type NoteType } from "../pages/notes-viewer";
+import { AbstractNoteElement, type AbstractNoteType } from "./abstract-note";
 
 export const FLASHCARD_TYPE_NAME = "flashcard";
 
-export type FlashcardType = {
-    type: string;
+export type FlashcardType = AbstractNoteType & {
     term: string;
     definition: string;
     details?: string[];
-    retention: number;
-    childNotes?: NoteType[];
 };
 
 /**
