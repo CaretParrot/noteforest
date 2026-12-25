@@ -7,19 +7,9 @@ import { customElement, property } from "lit/decorators.js";
 @customElement("settings-viewer")
 export default class SettingsViewerElement extends LitElement {
     @property({ type: String })
-    settings: Map<string, string | number | boolean> = new Map<
-        string,
-        string | number | boolean
-    >([
-        ["Hue", localStorage.getItem("hue") || 270],
-        [
-            "Retention Increment",
-            localStorage.getItem("retentionIncrement") || 1,
-        ],
-        [
-            "Retention Decrement",
-            localStorage.getItem("retentionDecrement") || -2,
-        ],
+    settings: Map<string, string | number | boolean> = new Map([
+        ["retentionIncrement", 1],
+        ["retentionDecrement", -2],
     ]);
 
     static styles = css`
@@ -60,7 +50,7 @@ export default class SettingsViewerElement extends LitElement {
             results.push(
                 html`<label>${key}</label
                     ><input
-                        type="${typeof value === "number" ? "text" : "number"}"
+                        type="${typeof +value === "number" ? "number" : "text"}"
                         value="${value}"
                     />`
             );

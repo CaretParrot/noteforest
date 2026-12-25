@@ -1,7 +1,7 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { AbstractNoteElement } from "./abstract-note";
-import NotesViewerElement, { type NoteType } from "../pages/notes-viewer";
+import { type NoteType } from "../pages/notes-viewer";
 
 export const FORMULA_TYPE_NAME = "formula";
 
@@ -15,7 +15,7 @@ export type FormulaType = {
 };
 
 /**
- * Defines a formula with a title, formula, and optional criteria. 
+ * Defines a formula with a title, formula, and optional criteria.
  * Works best when using LaTeX parsing or the HTML math tag.
  */
 @customElement("formula-note")

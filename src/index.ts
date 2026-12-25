@@ -14,6 +14,8 @@ const settingsPage: SettingsViewerElement =
     document.createElement("settings-viewer");
 document.body.appendChild(settingsPage);
 
+notesViewer.settingsLink = settingsPage;
+
 const statsPage: StatsViewerElement = document.createElement("stats-viewer");
 document.body.appendChild(statsPage);
 

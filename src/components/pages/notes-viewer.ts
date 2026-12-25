@@ -20,6 +20,7 @@ import {
     ListNoteElement,
     type ListType,
 } from "../note-components/list-note.ts";
+import SettingsViewerElement from "./settings-viewer.ts";
 
 export type NoteElement =
     | FlashcardNoteElement
@@ -40,7 +41,7 @@ const UNKNOWN_NOTE_TYPE = "ERROR: Unknown note type detected.";
 @customElement("notes-viewer")
 export default class NotesViewerElement extends LitElement {
     /**
-     * Note: This uses a zero-based index. The client will see a one-based index for more intuitive 
+     * Note: This uses a zero-based index. The client will see a one-based index for more intuitive
      * enumeration.
      */
     @property({ type: Number })
@@ -55,11 +56,8 @@ export default class NotesViewerElement extends LitElement {
     @property({ type: Number })
     noteCount: number = this.notesList.length;
 
-    @property({ type: Number })
-    retentionIncrement: number = 1;
-
-    @property({ type: Number })
-    retentionDecrement: number = -2;
+    @property({ type: SettingsViewerElement })
+    settingsLink: SettingsViewerElement | null = null;
 
     static styles = css`
         :host {
@@ -111,7 +109,9 @@ export default class NotesViewerElement extends LitElement {
      * Decreases the retention by the specified amount, then moves to the next note.
      */
     private decreaseRetention() {
-        this.notesList[this.currentNote].retention += this.retentionDecrement;
+        this.notesList[this.currentNote].retention += +(
+            this.settingsLink?.settings.get("retentionDecrement") || -2
+        );
         this.incrementNoteIndex();
     }
 
@@ -119,7 +119,9 @@ export default class NotesViewerElement extends LitElement {
      * Increases the retention by the specified amount, then moves to the next note.
      */
     private increaseRetention() {
-        this.notesList[this.currentNote].retention += this.retentionIncrement;
+        this.notesList[this.currentNote].retention += +(
+            this.settingsLink?.settings.get("retentionIncrement") || 1
+        );
         this.incrementNoteIndex();
     }
 
@@ -177,7 +179,7 @@ export default class NotesViewerElement extends LitElement {
     }
 
     /**
-     * Creates a JSON file containing all the saved data in the notes viewer. 
+     * Creates a JSON file containing all the saved data in the notes viewer.
      */
     private saveProgress(): void {
         const link = document.createElement("a");
@@ -245,11 +247,17 @@ export default class NotesViewerElement extends LitElement {
                     }
 
                     this.notesList = [];
-                    this.addNotes(JSON.parse(result), true);
+                    this.addNotes(JSON.parse(result).notes, true);
                     this.noteCount = this.notesList.length;
                     this.currentNote = 0;
 
                     this.updateViewer();
+
+                    if (this.settingsLink !== null) {
+                        this.settingsLink.settings = new Map(
+                            Object.entries(JSON.parse(result).metadata)
+                        );
+                    }
                 }
             );
         }
@@ -259,7 +267,7 @@ export default class NotesViewerElement extends LitElement {
      * Exports all root note data to JSON, then returns it.
      * Child notes are skipped, since the root notes already store their data.
      */
-    toJSON(): NoteType[] {
+    toJSON() {
         let noteOutput = [];
 
         for (let i = 0; i < this.noteCount; i++) {
@@ -268,7 +276,12 @@ export default class NotesViewerElement extends LitElement {
             }
         }
 
-        return noteOutput;
+        return {
+            metadata: Object.fromEntries(
+                this.settingsLink?.settings || new Map()
+            ),
+            notes: noteOutput,
+        };
     }
 
     /**

@@ -1,5 +1,5 @@
 import { customElement, property } from "lit/decorators.js";
-import NotesViewerElement, { type NoteType } from "../pages/notes-viewer";
+import { type NoteType } from "../pages/notes-viewer";
 import { AbstractNoteElement } from "./abstract-note";
 import { html, css } from "lit";
 

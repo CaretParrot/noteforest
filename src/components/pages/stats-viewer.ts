@@ -2,6 +2,8 @@ import { LitElement, css, html, type HTMLTemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import type { NoteType } from "./notes-viewer";
 
+const ROUNDING = 5;
+
 /**
  * Page for viewing statistics for the notes imported.
  */
@@ -101,7 +103,7 @@ export default class StatsViewerElement extends LitElement {
     private mapSettings(): void {
         this.stats = new Map([
             ["Mean Retention", this.meanRetention()],
-            ["Median Retention", this.medianRetention()]
+            ["Median Retention", this.medianRetention()],
         ]);
     }
 
@@ -136,7 +138,7 @@ export default class StatsViewerElement extends LitElement {
             sum += this.notesList[i].retention || 0;
         }
 
-        return sum / this.noteCount;
+        return this.roundToPlaces(sum / this.noteCount, ROUNDING);
     }
 
     /**
@@ -149,9 +151,20 @@ export default class StatsViewerElement extends LitElement {
         const n = sortedList.length;
 
         return n % 2 === 0
-            ? (sortedList[n / 2].retention + sortedList[n / 2 - 1].retention) /
-                  2
-            : sortedList[Math.floor(n / 2)].retention;
+            ? this.roundToPlaces(
+                  (sortedList[n / 2].retention +
+                      sortedList[n / 2 - 1].retention) /
+                      2,
+                  ROUNDING
+              )
+            : this.roundToPlaces(
+                  sortedList[Math.floor(n / 2)].retention,
+                  ROUNDING
+              );
+    }
+
+    private roundToPlaces(num: number, places: number): number {
+        return Math.floor(num * 10 ** places) / 10 ** places;
     }
 }
 

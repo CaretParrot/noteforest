@@ -34,7 +34,7 @@ export default class NavBarElement extends LitElement {
     private pageButtonsTemplate() {
         let results: HTMLTemplateResult[] = [];
 
-        this.pages.forEach((value, key) =>
+        this.pages.forEach((_value, key) =>
             results.push(
                 html`<button
                     @click="${(_event: { target: HTMLButtonElement }) =>

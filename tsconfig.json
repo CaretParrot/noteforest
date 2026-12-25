@@ -22,9 +22,5 @@
         "erasableSyntaxOnly": true,
         "noFallthroughCasesInSwitch": true
     },
-    "include": [
-        "src",
-        "src/components/flashcard-note.ts",
-        "public/union-find.ts"
-    ]
+    "include": ["src", "src/components/flashcard-note.ts"]
 }
