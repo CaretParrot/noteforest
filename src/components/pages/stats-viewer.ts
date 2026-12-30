@@ -120,7 +120,7 @@ export default class StatsViewerElement extends LitElement {
                         throw error;
                     }
 
-                    this.notesList = JSON.parse(result);
+                    this.notesList = JSON.parse(result).notes;
                     this.noteCount = this.notesList.length;
                     this.mapSettings();
                 }
@@ -153,7 +153,7 @@ export default class StatsViewerElement extends LitElement {
         return n % 2 === 0
             ? this.roundToPlaces(
                   (sortedList[n / 2].retention +
-                      sortedList[(n / 2) - 1].retention) /
+                      sortedList[n / 2 - 1].retention) /
                       2,
                   ROUNDING
               )

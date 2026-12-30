@@ -1,8 +1,5 @@
 {
-    "metadata": {
-        "retentionIncrement": 2,
-        "retentionDecrement": -5
-    },
+    "metadata": { "retentionIncrement": "1", "retentionDecrement": "-2" },
     "notes": [
         {
             "type": "flashcard",
@@ -22,14 +19,16 @@
             "type": "process",
             "processTitle": "Thinking",
             "steps": ["Who", "Really", "Knows"],
-            "retention": 7
+            "retention": 7,
+            "childNotes": []
         },
         {
             "type": "formula",
             "formulaTitle": "Energy-Mass Conservation",
             "formula": "E = MC^2",
             "criteria": [],
-            "retention": 6
+            "retention": 6,
+            "childNotes": []
         }
     ]
 }

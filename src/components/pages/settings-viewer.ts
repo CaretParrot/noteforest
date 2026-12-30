@@ -52,6 +52,9 @@ export default class SettingsViewerElement extends LitElement {
                     ><input
                         type="${typeof +value === "number" ? "number" : "text"}"
                         value="${value}"
+                        @input="${(event: { target: HTMLInputElement }) => {
+                            this.settings.set(key, event.target.value);
+                        }}"
                     />`
             );
         });
