@@ -23,11 +23,12 @@ export default class NavBarElement extends LitElement {
             border: none;
             padding: var(--base-unit);
             border-radius: var(--base-unit);
+            cursor: pointer;
+
             font-family: "Inter", sans-serif;
             font-optical-sizing: auto;
             font-weight: 400;
             font-style: normal;
-            cursor: pointer;
         }
     `;
 

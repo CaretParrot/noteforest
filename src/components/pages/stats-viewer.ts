@@ -153,7 +153,7 @@ export default class StatsViewerElement extends LitElement {
         return n % 2 === 0
             ? this.roundToPlaces(
                   (sortedList[n / 2].retention +
-                      sortedList[n / 2 - 1].retention) /
+                      sortedList[(n / 2) - 1].retention) /
                       2,
                   ROUNDING
               )

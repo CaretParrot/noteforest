@@ -4,7 +4,7 @@ import { type NoteType } from "../pages/notes-viewer";
 
 export type AbstractNoteType = {
     type: string;
-    retention?: number;
+    retention: number;
     childNotes?: NoteType[];
 };
 
